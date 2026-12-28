@@ -1,8 +1,8 @@
 // Generate: runs the combined pipeline (Fuse worker + QoL engine), shows progress, downloads and warnings.
 
 import { useEffect, useRef, useState, type Dispatch } from 'react';
-import type { CombinedResult, CombinedSettings, NamedFile } from '../../engines/types';
-import { FUSE_VERSION, QOL_ORIGINAL, crc32, crc32Hex, describeCombinedPreset, diamondSummary, expectedOutputName, normalizeFuseOptions, paletteByline, paletteMod, qolOption } from '../../core';
+import type { CombinedResult, CombinedSettings, NamedFile, TrueMapPreview } from '../../engines/types';
+import { FUSE_VERSION, QOL_ORIGINAL, crc32, crc32Hex, describeCombinedPreset, diamondSummary, expectedOutputName, normalizeFuseOptions, paletteByline, paletteMod, qolOption, timestampCombinedResult } from '../../core';
 import { downloadBytes, pageBaseUrl } from '../browser';
 import { PHASE_TEXT, runGeneration, type GenerationPhase } from '../engines';
 import { describeError, formatSize, romKeyOf, spoilerFileName, type ErrorDescription } from '../helpers';
@@ -82,14 +82,14 @@ export function GenerateCard({
     setNow(startedAt);
     setGen({ status: 'busy', phase: 'loading', startedAt });
     try {
-      const result = await runGeneration(
+      const result = timestampCombinedResult(await runGeneration(
         input.bytes,
         settings,
         pageBaseUrl(),
         (phase) => setGen((g) => (g.status === 'busy' ? { ...g, phase } : g)),
         undefined,
         { presetId, identity: input.identity, paletteFile: paletteFile?.bytes ?? null, diamondTest: DIAMOND_TEST_UI },
-      );
+      ));
       // The output CRC32 (about 25 ms for 8 MiB) gets a task of its own, apart from the pipeline's last step.
       await new Promise((resolve) => setTimeout(resolve, 0));
       setGen({ status: 'done', result, key: settingsKey, romKey: inputKey, seconds: (performance.now() - startedAt) / 1000, outCrc: crc32Hex(crc32(result.rom)) });
@@ -141,8 +141,8 @@ export function GenerateCard({
           </div>
         )}
         <div className="summary-wide">
-          <dt>Output</dt>
-          <dd className="mono">{expectedOutputName(settings, { diamondTest: DIAMOND_TEST_UI })}</dd>
+          <dt>Output (UTC)</dt>
+          <dd className="mono">{expectedOutputName(settings, { diamondTest: DIAMOND_TEST_UI }).replace(/(?=\.gba$)/i, '_YYYYMMDD_HHmmss')}</dd>
         </div>
       </dl>
 
@@ -164,7 +164,7 @@ export function GenerateCard({
             {PHASE_TEXT[gen.phase]} <span className="muted">{Math.max(0, (now - gen.startedAt) / 1000).toFixed(1)} s</span>
           </p>
         )}
-        {gen.status === 'done' && <Result gen={gen} settingsChanged={gen.key !== settingsKey} rom={romKey === null ? 'unloaded' : gen.romKey !== romKey ? 'changed' : 'same'} />}
+        {gen.status === 'done' && <Result gen={gen} settings={settings} settingsChanged={gen.key !== settingsKey} rom={romKey === null ? 'unloaded' : gen.romKey !== romKey ? 'changed' : 'same'} />}
         {gen.status === 'error' && (
           <Notice tone="error">
             <p>
@@ -188,7 +188,7 @@ export function GenerateCard({
   );
 }
 
-function Result({ gen, settingsChanged, rom }: { gen: Extract<GenState, { status: 'done' }>; settingsChanged: boolean; rom: 'same' | 'changed' | 'unloaded' }) {
+function Result({ gen, settings, settingsChanged, rom }: { gen: Extract<GenState, { status: 'done' }>; settings: CombinedSettings; settingsChanged: boolean; rom: 'same' | 'changed' | 'unloaded' }) {
   const r = gen.result;
   return (
     <div className="result">
@@ -212,6 +212,7 @@ function Result({ gen, settingsChanged, rom }: { gen: Extract<GenState, { status
           Settings changed since this ROM was made. Generate again to use them.
         </p>
       )}
+      {r.mapPreview && settings.trueMap && <TrueMapPreviewMap preview={r.mapPreview} whole={settings.trueMapWholeMap === true} />}
       <div className="row-wrap">
         <button type="button" className="btn btn-primary" onClick={() => downloadBytes(r.rom, r.filename)}>
           Download ROM
@@ -230,6 +231,59 @@ function Result({ gen, settingsChanged, rom }: { gen: Extract<GenState, { status
           </ul>
         </div>
       )}
+    </div>
+  );
+}
+
+function TrueMapPreviewMap({ preview, whole }: { preview: TrueMapPreview; whole: boolean }) {
+  const reachable = new Set(preview.reachable);
+  const rooms = preview.rooms.filter((room) => whole || reachable.has(room.address));
+  if (!rooms.length) return null;
+
+  const minX = Math.min(...rooms.map((room) => room.x));
+  const maxX = Math.max(...rooms.map((room) => room.x));
+  const minY = Math.min(...rooms.map((room) => room.y));
+  const maxY = Math.max(...rooms.map((room) => room.y));
+  const width = Math.max(1, maxX - minX + 1);
+  const height = Math.max(1, maxY - minY + 1);
+  const roomSet = new Set(rooms.map((room) => room.address));
+  const roomByAddress = new Map(rooms.map((room) => [room.address, room]));
+  const edges = preview.edges.filter((edge) => roomSet.has(edge.from) && roomSet.has(edge.to));
+  const scale = 18;
+  const pad = 16;
+  const svgWidth = width * scale + pad * 2;
+  const svgHeight = height * scale + pad * 2;
+
+  return (
+    <div className="true-map-preview">
+      <h3>True map preview</h3>
+      <svg
+        viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+        role="img"
+        aria-label={whole ? 'Whole randomized map preview' : 'Reachable randomized map preview'}
+      >
+        {edges.map((edge, index) => {
+          const from = roomByAddress.get(edge.from);
+          const to = roomByAddress.get(edge.to);
+          if (!from || !to) return null;
+          return (
+            <line
+              key={`${edge.from}-${edge.to}-${index}`}
+              x1={pad + (from.x - minX) * scale + scale / 2}
+              y1={pad + (from.y - minY) * scale + scale / 2}
+              x2={pad + (to.x - minX) * scale + scale / 2}
+              y2={pad + (to.y - minY) * scale + scale / 2}
+              className={edge.orientation === 'vertical' ? 'map-edge map-edge-vertical' : 'map-edge'}
+            />
+          );
+        })}
+        {rooms.map((room) => (
+          <g key={room.address} transform={`translate(${pad + (room.x - minX) * scale + scale / 2},${pad + (room.y - minY) * scale + scale / 2})`}>
+            <rect x={-5} y={-5} width={10} height={10} rx={2} className="map-room" />
+          </g>
+        ))}
+      </svg>
+      <p className="muted small">{whole ? 'Whole map' : 'Rooms reachable from the start'} · {rooms.length} rooms · reciprocal door transitions</p>
     </div>
   );
 }

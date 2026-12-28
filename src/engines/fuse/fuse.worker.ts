@@ -36,7 +36,7 @@ async function handle(msg: FuseWorkerRequest): Promise<void> {
       return;
     }
     const result = await engine.generate(msg.request);
-    post({ type: 'result', id: msg.id, result, ...identity }, [result.rom.buffer as ArrayBuffer]);
+    post({ type: 'result', id: msg.id, result, logicModel: engine.logicModel(), ...identity }, [result.rom.buffer as ArrayBuffer]);
   } catch (e) {
     post({ type: 'error', id: msg.id, error: serializeFuseError(e) });
   }

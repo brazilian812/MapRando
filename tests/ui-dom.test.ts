@@ -187,6 +187,6 @@ describe('progress text while the QoL worker runs (K1 / UI-PERF-1)', () => {
     expect(counters.qol).toBe(before); // shown before the worker answered
     await until(() => text().includes('ROM ready'), 'result');
     expect(counters.qol).toBe(before + 1);
-    expect(text()).toContain('aosrand_0_(csqol).gba');
+    expect(text()).toMatch(/aosrand_0_\(csqol\)_\d{8}_\d{6}\.gba/);
   });
 });

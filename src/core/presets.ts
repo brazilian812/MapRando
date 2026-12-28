@@ -18,6 +18,10 @@ export interface CombinedPreset {
   readonly fusePreset: string;
   /** Fuse options set on top of that preset (the DiamondSoul ruleset: weapon stat randomization). */
   readonly fuseOverrides?: Readonly<Record<string, string>>;
+  /** Map randomization mode selected by this preset; omitted means off. */
+  readonly trueMapMode?: 'off' | 'reciprocal' | 'area-cluster';
+  /** Bypass normal combat-hit damage in this preset. */
+  readonly noDamage?: true;
   /** QoL preset, or null for "QoL off". */
   readonly qolPreset: QolPresetId | null;
   readonly order: PatchOrder;
@@ -146,6 +150,17 @@ const DRAFTS: readonly PresetDraft[] = [
     diamondPreset: DIAMOND_DVD_PRESET_ID,
     palette: 'symphonyAlt',
   },
+  {
+    id: 'TrueMapBeginner',
+    label: 'True Map Beginner',
+    description: 'Fuse Beginner settings with reciprocal room connections shuffled within each area, a random Top-tier starting weapon, and protection from normal combat hits.',
+    fusePreset: 'Beginner',
+    fuseOverrides: { startweap: 'RandTop' },
+    qolPreset: null,
+    order: DEFAULT_PATCH_ORDER,
+    trueMapMode: 'area-cluster',
+    noDamage: true,
+  },
   ...FUSE_PRESETS.map(
     (p): PresetDraft => ({
       id: `fuse:${p.name}`,
@@ -181,6 +196,8 @@ const sameSettings = (a: PresetDraft, b: PresetDraft): boolean =>
   a.order === b.order &&
   a.diamondRuleset === b.diamondRuleset &&
   a.diamondPreset === b.diamondPreset &&
+  (a.trueMapMode ?? 'off') === (b.trueMapMode ?? 'off') &&
+  (a.noDamage === true) === (b.noDamage === true) &&
   fusePresetKey(a) === fusePresetKey(b);
 /** The name used in "(same as …)": the Fuse preset name for a Fuse-only entry, else the label. */
 const shortName = (p: PresetDraft): string => (p.qolPreset === null ? p.fusePreset : p.label);
@@ -223,6 +240,10 @@ export function applyCombinedPreset(id: string, base?: CombinedSettings): Combin
       : p.diamondPreset
         ? applyCombinedDiamondLayer(p.diamondPreset, base?.diamond ?? null)
         : (base?.diamond ?? null),
+    ...(p.trueMapMode && p.trueMapMode !== 'off'
+      ? { trueMapMode: p.trueMapMode, ...(p.trueMapMode === 'reciprocal' ? { trueMap: true } : {}) }
+      : {}),
+    ...(p.noDamage ? { noDamage: true } : {}),
     ...(p.palette !== undefined ? { palette: p.palette } : base?.palette !== undefined ? { palette: base.palette } : {}),
   };
 }
@@ -236,6 +257,9 @@ export function defaultCombinedSettings(): CombinedSettings {
 }
 
 function presetMatches(p: CombinedPreset, s: CombinedSettings, fuseKey: string, ignoreOrder: boolean): boolean {
+  const mode = s.trueMapMode ?? (s.trueMap ? 'reciprocal' : 'off');
+  if (mode !== (p.trueMapMode ?? 'off')) return false;
+  if ((s.noDamage === true) !== (p.noDamage === true)) return false;
   if (fusePresetKey(p) !== fuseKey) return false;
   if (p.diamondRuleset && !isDiamondRuleset(s.diamond)) return false;
   if (p.diamondPreset && !isCombinedDiamondLayer(p.diamondPreset, s.diamond)) return false;

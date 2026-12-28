@@ -42,23 +42,28 @@ export const APP_NAME = 'DiamondSoul';
  *   registers in its RAM block instead of on the stack, so every entity update is entered at the game's own stack depth:
  *   other code bytes, the same speeds). No parameter changed, so a dv=9 link decodes to the same settings and only gets
  *   the "different version" warning.
+ * 11 (2026-12-03, preset-only normal-hit protection): `nd=1` bypasses the game's DamagePlayer routine. Earlier links
+ *   without `nd` still make the same ROM; older links carrying `nd` are not known to exist.
+ * 12 (2026-12-04, area-scoped room shuffle): `tm=2` now shuffles reciprocal horizontal room transitions within each
+ *   area, keeping cross-area and vertical transitions fixed, instead of using Fuse's cross-area AreaRandom mode.
  */
-export const DS_LINK_VERSION = '10';
+export const DS_LINK_VERSION = '12';
 
 /**
- * Older link versions whose output is unchanged for links without the given keys: a dv=1 to dv=9 link without any
- * DiamondSoul mod setting (dso= / dsdbg=) gives the same ROM as today, so it gets no version warning.
+ * Older link versions whose output is unchanged when the given newer keys are absent.
  */
 export const DS_LINK_COMPATIBLE: Readonly<Record<string, readonly string[]>> = {
-  '1': ['dso', 'dsdbg'],
-  '2': ['dso', 'dsdbg'],
-  '3': ['dso', 'dsdbg'],
-  '4': ['dso', 'dsdbg'],
-  '5': ['dso', 'dsdbg'],
-  '6': ['dso', 'dsdbg'],
-  '7': ['dso', 'dsdbg'],
-  '8': ['dso', 'dsdbg'],
-  '9': ['dso', 'dsdbg'],
+  '1': ['dso', 'dsdbg', 'nd', 'tm'],
+  '2': ['dso', 'dsdbg', 'nd', 'tm'],
+  '3': ['dso', 'dsdbg', 'nd', 'tm'],
+  '4': ['dso', 'dsdbg', 'nd', 'tm'],
+  '5': ['dso', 'dsdbg', 'nd', 'tm'],
+  '6': ['dso', 'dsdbg', 'nd', 'tm'],
+  '7': ['dso', 'dsdbg', 'nd', 'tm'],
+  '8': ['dso', 'dsdbg', 'nd', 'tm'],
+  '9': ['dso', 'dsdbg', 'nd', 'tm'],
+  '10': ['nd', 'tm'],
+  '11': ['tm'],
 };
 
 /** The QoL patcher build our engine reproduces (docs/re/qol-engine.md; last update 2025/09/01). */

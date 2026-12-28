@@ -1,7 +1,7 @@
 // Browser-side FuseEngine: every generate() runs in its own short-lived module Web Worker
 // (fuse.worker.ts), so the UI thread never blocks and no Scala.js global state leaks between runs.
 
-import type { Bytes, FuseEngine, FuseGenerateRequest, FuseGenerateResult } from '../types';
+import type { Bytes, FuseEngine, FuseGenerateRequest, FuseGenerateResult, FuseLogicModel } from '../types';
 import { FUSE_BUNDLE_SHA256, FUSE_VERSION } from './bundle';
 import { fuseChecksumOf } from './checksum';
 import { deserializeFuseError, FuseEngineError } from './errors';
@@ -29,6 +29,7 @@ export function createFuseWorkerEngine(options: FuseWorkerEngineOptions = {}): F
   const createWorker = options.createWorker ?? defaultWorker;
   // Known before any worker runs: the worker refuses any bundle with a different sha256.
   let identity: FuseWorkerIdentity = { version: FUSE_VERSION, bundleSha256: FUSE_BUNDLE_SHA256 };
+  let model: FuseLogicModel | undefined;
   let nextId = 1;
 
   function run(msg: FuseWorkerRequest, transfer: Transferable[]): Promise<FuseWorkerResponse> {
@@ -72,6 +73,9 @@ export function createFuseWorkerEngine(options: FuseWorkerEngineOptions = {}): F
       // Same formula as Fuse's ue(Ce(), rom); equality is covered by tests/fuse-engine.test.ts.
       return fuseChecksumOf(rom);
     },
+    logicModel() {
+      return model;
+    },
     async probe(): Promise<FuseWorkerIdentity> {
       const res = await run({ type: 'probe', id: nextId++ }, []);
       if (res.type !== 'probe') throw new FuseEngineError('WORKER_FAILED', `unexpected worker reply ${res.type}`);
@@ -84,6 +88,7 @@ export function createFuseWorkerEngine(options: FuseWorkerEngineOptions = {}): F
       const res = await run({ type: 'generate', id: nextId++, request }, requestTransferables(request));
       if (res.type !== 'result') throw new FuseEngineError('WORKER_FAILED', `unexpected worker reply ${res.type}`);
       identity = { version: res.version, bundleSha256: res.bundleSha256 };
+      model = res.logicModel;
       return res.result;
     },
   };

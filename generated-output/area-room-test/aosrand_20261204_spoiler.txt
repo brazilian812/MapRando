@@ -1,0 +1,1283 @@
+DiamondSoul combined randomizer (link version dv=12)
+Fuse randomizer: version 20260913, bundle sha256 91937f9711b60d2c1a1d1ff901e20f6f4c89c5b16391c5b7a2283ffd7fbb51bf
+CopperSoul QoL: not applied
+Patch order: Fuse randomizer only
+Palette: no palette mod
+DiamondSoul layer: off
+Preset: True Map Beginner
+Seed: 20261204
+Fuse settings: panther=FirstAlways, weight=0, startshop=Unlocked30k, shopSouls=2PerGroup, startweap=RandTop, levelexp=Casual, mapassist=true
+Map rando: Within-area reciprocal room shuffle (190 transition pairs shuffled; cross-area and vertical transitions kept)
+Normal-hit protection: enabled (DamagePlayer hit handling is bypassed; scripted damage may remain)
+QoL settings: off
+External patches: none
+Share link: ?seed=20261204&v=20260913&logic=AreaTechTiers2&panther=FirstAlways&backdash=false&area=Vanilla&boss=Vanilla&enemy=Vanilla&enemystat=Vanilla&enemypartial=Normal&weaponstat=Vanilla&consumstat=Vanilla&weight=0&grahm=BookSouls&startshop=Unlocked30k&shopprice=Vanilla&shopSouls=2PerGroup&soulPrice=15k&startweap=RandTop&startarm=Vanilla&startacc=None&levelexp=Casual&telestart=false&mapassist=true&majctr=false&chaos=Vanilla&eyes=Vanilla&palette=Vanilla&music=Vanilla&q=0&order=qf&tm=2&nd=1&dv=12
+Fuse share link: ?seed=20261204&v=20260913&logic=AreaTechTiers2&panther=FirstAlways&backdash=false&area=Vanilla&boss=Vanilla&enemy=Vanilla&enemystat=Vanilla&enemypartial=Normal&weaponstat=Vanilla&consumstat=Vanilla&weight=0&grahm=BookSouls&startshop=Unlocked30k&shopprice=Vanilla&shopSouls=2PerGroup&soulPrice=15k&startweap=RandTop&startarm=Vanilla&startacc=None&levelexp=Casual&telestart=false&mapassist=true&majctr=false&chaos=Vanilla&eyes=Vanilla&palette=Vanilla&music=Vanilla
+Input ROM: CRC32 35536183, Fuse checksum 0x8EC1D811, 8388608 bytes (clean USA ROM)
+Output file: aosrand_20261204.gba
+Warnings:
+  - Area-specific room shuffle is not yet checked for progression beatability; test for possible softlocks.
+Credits:
+  - fusecv: the randomizer (Aria of Sorrow Randomizer 2 beta, https://aosrando.surge.sh/beta/)
+  - dacoyaqi: the CopperSoul QoL patch (https://coppersoulqol.surge.sh/)
+  - abyssonym: the original Aria of Sorrow randomizer that Fuse's builds on
+
+---- True map topology diagnostics ----
+Reciprocal pairs found: 252; shuffled: 190
+Rooms: 332; directed doors: 709; rooms reachable from either start: 332
+Room map positions (GBA room address: map x,y):
+  0x0850EF9C: 0,19
+  0x0850F01C: 2,20
+  0x0850F0B4: 3,17
+  0x0850F15C: 2,21
+  0x0850F1E4: 6,22
+  0x0850F294: 7,21
+  0x0850F32C: 9,21
+  0x0850F3B4: 12,15
+  0x0850F44C: 13,15
+  0x0850F4F4: 12,16
+  0x0850F58C: 14,21
+  0x0850F60C: 15,22
+  0x0850F6DC: 16,16
+  0x0850F774: 17,16
+  0x0850F7EC: 17,21
+  0x0850F8A4: 18,15
+  0x0850F944: 17,22
+  0x0850F9D4: 20,20
+  0x0850FA64: 21,16
+  0x0850FAF4: 21,20
+  0x0850FB9C: 28,14
+  0x0850FC34: 29,13
+  0x0850FCC4: 30,16
+  0x0850FD6C: 35,15
+  0x0850FDFC: 36,16
+  0x0850FEEC: 39,16
+  0x0850FF84: 40,17
+  0x0851000C: 22,20
+  0x08510094: 22,22
+  0x0851011C: 28,13
+  0x085101A4: 36,15
+  0x0851021C: 40,16
+  0x085102A4: 42,17
+  0x0851033C: 18,14
+  0x085103C4: 19,14
+  0x0851048C: 16,21
+  0x08510504: 9,22
+  0x0851059C: 21,15
+  0x08510644: 24,14
+  0x085106CC: 27,14
+  0x08510754: 27,15
+  0x085107D4: 33,18
+  0x08510864: 34,18
+  0x08510904: 37,17
+  0x08510984: 39,18
+  0x0851192C: 41,21
+  0x085119E4: 42,19
+  0x08511ABC: 42,21
+  0x08511B84: 43,13
+  0x08511C54: 43,17
+  0x08511D14: 43,18
+  0x08511DCC: 45,18
+  0x08511E64: 47,15
+  0x08511F34: 47,17
+  0x08511FE4: 47,20
+  0x085120BC: 47,21
+  0x0851217C: 49,20
+  0x085121FC: 42,18
+  0x08512284: 42,22
+  0x085122FC: 48,20
+  0x085123AC: 40,20
+  0x08512484: 41,20
+  0x08512BE4: 39,24
+  0x08512C8C: 40,24
+  0x08512D24: 42,24
+  0x08512DBC: 42,25
+  0x08512E54: 42,26
+  0x08512EDC: 42,27
+  0x08512F84: 43,22
+  0x0851301C: 43,26
+  0x085130A4: 47,22
+  0x0851312C: 47,23
+  0x085131D4: 47,24
+  0x0851325C: 47,26
+  0x085132D4: 39,26
+  0x0851335C: 39,27
+  0x08513414: 40,26
+  0x085134AC: 43,27
+  0x08513564: 45,26
+  0x085135EC: 46,26
+  0x08513684: 46,27
+  0x0851371C: 44,22
+  0x085137C4: 46,22
+  0x0851384C: 44,23
+  0x08513F98: 3,14
+  0x08514020: 4,13
+  0x085140C0: 4,14
+  0x08514160: 5,11
+  0x08514200: 5,12
+  0x085142A8: 5,13
+  0x08514370: 6,14
+  0x08514438: 6,10
+  0x085144D0: 6,16
+  0x08514568: 6,18
+  0x085145F0: 6,19
+  0x08514680: 7,16
+  0x08514720: 8,11
+  0x085147D0: 9,14
+  0x08514860: 9,15
+  0x085148F8: 9,18
+  0x08514988: 12,13
+  0x08514A08: 4,15
+  0x08514AB0: 6,13
+  0x08514B48: 7,19
+  0x08514BF8: 8,13
+  0x08514C70: 9,13
+  0x08514CE8: 10,19
+  0x08514D70: 14,14
+  0x08514E28: 5,14
+  0x08514EF8: 8,14
+  0x08514F98: 9,16
+  0x08515038: 11,16
+  0x085150C8: 7,17
+  0x08515AF0: 12,9
+  0x08515B90: 12,10
+  0x08515C30: 14,11
+  0x08515CD0: 15,13
+  0x08515DB0: 16,10
+  0x08515E58: 16,14
+  0x08515EF0: 17,10
+  0x08515F88: 17,11
+  0x08516040: 17,13
+  0x085160D8: 17,14
+  0x08516168: 18,5
+  0x08516200: 18,10
+  0x08516288: 18,11
+  0x08516320: 18,12
+  0x085163E0: 20,10
+  0x08516468: 25,13
+  0x08516510: 20,14
+  0x085165C0: 22,10
+  0x08516648: 21,14
+  0x085166F0: 23,13
+  0x08516768: 15,10
+  0x085167E8: 17,12
+  0x085172B8: 23,17
+  0x08517380: 23,19
+  0x08517448: 26,17
+  0x08517510: 26,19
+  0x085175A8: 5,4
+  0x08517660: 19,0
+  0x08517828: 33,1
+  0x085178C0: 46,9
+  0x08517958: 41,6
+  0x085179D0: 19,1
+  0x08517A48: 29,20
+  0x08517AE0: 12,2
+  0x08518400: 33,7
+  0x08518490: 33,12
+  0x08518520: 33,13
+  0x085185B0: 33,15
+  0x08518658: 34,10
+  0x08518710: 34,12
+  0x085187A0: 34,14
+  0x08518838: 35,5
+  0x085188F0: 35,12
+  0x08518988: 35,13
+  0x08518A30: 38,14
+  0x08518AC8: 38,7
+  0x08518B70: 38,10
+  0x08518C18: 38,12
+  0x08518CB0: 39,13
+  0x08518D28: 39,11
+  0x08518DA8: 39,15
+  0x08518E38: 34,5
+  0x08518ED0: 35,6
+  0x08518F78: 37,5
+  0x08519030: 35,7
+  0x085190C8: 36,7
+  0x08519160: 37,7
+  0x085191F8: 35,8
+  0x08519290: 36,9
+  0x08519328: 37,9
+  0x085193D0: 35,10
+  0x08519460: 33,11
+  0x08519508: 35,11
+  0x085195C0: 36,11
+  0x08519668: 37,11
+  0x085196E0: 38,5
+  0x08519770: 39,12
+  0x08519818: 37,15
+  0x085198A0: 40,7
+  0x0851A584: 5,22
+  0x0851A624: 6,23
+  0x0851A6A4: 12,22
+  0x0851A724: 14,25
+  0x0851A7EC: 14,31
+  0x0851A88C: 15,24
+  0x0851A934: 16,28
+  0x0851A9EC: 15,31
+  0x0851AA94: 15,32
+  0x0851AB3C: 15,34
+  0x0851AC14: 16,31
+  0x0851AD0C: 17,24
+  0x0851ADD4: 17,31
+  0x0851AE84: 17,34
+  0x0851AF14: 18,24
+  0x0851AFBC: 32,27
+  0x0851B05C: 19,34
+  0x0851B0FC: 23,22
+  0x0851B19C: 23,25
+  0x0851B294: 25,29
+  0x0851B34C: 27,29
+  0x0851B3F4: 27,31
+  0x0851B494: 33,34
+  0x0851B524: 28,22
+  0x0851B5DC: 29,25
+  0x0851B68C: 30,21
+  0x0851B754: 32,22
+  0x0851B81C: 32,29
+  0x0851B8D4: 34,20
+  0x0851B9CC: 33,22
+  0x0851BA94: 35,25
+  0x0851BB4C: 36,22
+  0x0851BC04: 36,26
+  0x0851BD0C: 30,25
+  0x0851BD9C: 19,33
+  0x0851BE6C: 23,33
+  0x0851BF1C: 24,34
+  0x0851BFD4: 25,33
+  0x0851C05C: 13,31
+  0x0851C0D4: 18,27
+  0x0851C154: 24,29
+  0x0851C1CC: 24,33
+  0x0851C26C: 25,25
+  0x0851C32C: 26,25
+  0x0851C3F4: 24,28
+  0x0851C4CC: 22,28
+  0x0851C584: 24,30
+  0x0851C63C: 18,30
+  0x0851C6B4: 27,28
+  0x0851C77C: 32,25
+  0x0851C7FC: 27,26
+  0x0851C89C: 27,33
+  0x0851C94C: 27,34
+  0x0851CA1C: 28,33
+  0x0851CABC: 29,33
+  0x0851CB6C: 29,34
+  0x0851E490: 1,31
+  0x0851E528: 2,31
+  0x0851E5E0: 3,25
+  0x0851E688: 3,28
+  0x0851E730: 3,29
+  0x0851E7F8: 4,29
+  0x0851E880: 5,25
+  0x0851E918: 5,26
+  0x0851E9A0: 5,27
+  0x0851EA38: 5,29
+  0x0851EAD0: 5,30
+  0x0851EB68: 5,31
+  0x0851EC00: 6,28
+  0x0851ECB8: 8,28
+  0x0851ED60: 9,25
+  0x0851EDE8: 9,29
+  0x0851EE70: 9,30
+  0x0851EEF8: 9,31
+  0x0851EF80: 10,25
+  0x0851F018: 10,29
+  0x0851F0B0: 12,31
+  0x0851F128: 2,29
+  0x0851F1A8: 11,28
+  0x0851FC28: 24,9
+  0x0851FCD8: 24,10
+  0x0851FE20: 25,9
+  0x0851FEC0: 27,9
+  0x0851FF60: 26,10
+  0x08520000: 26,11
+  0x085200B0: 26,12
+  0x08520160: 26,13
+  0x08520240: 28,4
+  0x08520320: 28,6
+  0x085203E0: 28,8
+  0x08520490: 28,10
+  0x08520540: 28,11
+  0x085205E0: 29,4
+  0x08520680: 29,5
+  0x08520740: 29,7
+  0x08520810: 30,10
+  0x085208A0: 31,10
+  0x08520940: 31,12
+  0x08520A80: 24,5
+  0x08520B08: 32,7
+  0x08520B88: 31,11
+  0x08521478: 34,29
+  0x08521510: 38,27
+  0x085215B8: 38,28
+  0x08521650: 39,29
+  0x085216D8: 42,31
+  0x08521780: 43,30
+  0x08521808: 38,32
+  0x08521890: 33,29
+  0x08521928: 46,31
+  0x085219C0: 46,32
+  0x08521A58: 38,33
+  0x08521AF0: 37,32
+  0x08521EAC: 1,37
+  0x08521F24: 1,40
+  0x08521FBC: 1,41
+  0x0852205C: 1,42
+  0x08522104: 2,37
+  0x085221C4: 2,40
+  0x0852225C: 3,37
+  0x085222F4: 3,38
+  0x0852238C: 3,40
+  0x0852241C: 3,43
+  0x085224B4: 4,38
+  0x0852253C: 4,39
+  0x085225E4: 5,37
+  0x0852269C: 5,39
+  0x08522764: 5,40
+  0x08522814: 5,42
+  0x08522894: 6,36
+  0x0852292C: 6,38
+  0x085229A4: 6,39
+  0x08522A3C: 6,41
+  0x08522B6C: 1,38
+  0x08522CDC: 7,41
+  0x08522D64: 7,42
+  0x08522E2C: 8,38
+  0x08522ED4: 8,40
+  0x08522F64: 9,38
+  0x08522FEC: 9,41
+  0x08523064: 9,44
+  0x0852315C: 10,37
+  0x0852320C: 10,44
+  0x0852328C: 11,37
+  0x0852330C: 11,40
+  0x0852338C: 11,43
+  0x08523424: 2,39
+  0x085234BC: 8,43
+  0x08523554: 9,39
+  0x085235D4: 11,44
+Directed doors (room --orientation--> destination):
+  0x0850EF9C (0,19) --horizontal--> 0x0850F15C (2,21)
+  0x0850F01C (2,20) --horizontal--> 0x0850F0B4 (3,17)
+  0x0850F0B4 (3,17) --horizontal--> 0x0850F01C (2,20)
+  0x0850F0B4 (3,17) --vertical--> 0x0850F15C (2,21)
+  0x0850F15C (2,21) --horizontal--> 0x0850EF9C (0,19)
+  0x0850F15C (2,21) --vertical--> 0x0850F0B4 (3,17)
+  0x0850F15C (2,21) --vertical--> 0x0850F294 (7,21)
+  0x0850F1E4 (6,22) --horizontal--> 0x0850F294 (7,21)
+  0x0850F1E4 (6,22) --horizontal--> 0x0851A584 (5,22)
+  0x0850F294 (7,21) --horizontal--> 0x0850F15C (2,21)
+  0x0850F294 (7,21) --horizontal--> 0x0850F1E4 (6,22)
+  0x0850F294 (7,21) --horizontal--> 0x0850F32C (9,21)
+  0x0850F294 (7,21) --horizontal--> 0x08510504 (9,22)
+  0x0850F32C (9,21) --horizontal--> 0x0850F294 (7,21)
+  0x0850F32C (9,21) --horizontal--> 0x0850FF84 (40,17)
+  0x0850F3B4 (12,15) --horizontal--> 0x0851048C (16,21)
+  0x0850F3B4 (12,15) --horizontal--> 0x08514860 (9,15)
+  0x0850F44C (13,15) --vertical--> 0x0850F4F4 (12,16)
+  0x0850F44C (13,15) --horizontal--> 0x0850FEEC (39,16)
+  0x0850F4F4 (12,16) --vertical--> 0x0850F44C (13,15)
+  0x0850F4F4 (12,16) --horizontal--> 0x0850FCC4 (30,16)
+  0x0850F4F4 (12,16) --horizontal--> 0x085107D4 (33,18)
+  0x0850F58C (14,21) --horizontal--> 0x0850FF84 (40,17)
+  0x0850F58C (14,21) --horizontal--> 0x08510904 (37,17)
+  0x0850F60C (15,22) --horizontal--> 0x08510864 (34,18)
+  0x0850F6DC (16,16) --horizontal--> 0x0850FDFC (36,16)
+  0x0850F6DC (16,16) --vertical--> 0x0851048C (16,21)
+  0x0850F774 (17,16) --horizontal--> 0x0850FA64 (21,16)
+  0x0850F774 (17,16) --horizontal--> 0x08510644 (24,14)
+  0x0850F7EC (17,21) --horizontal--> 0x0851048C (16,21)
+  0x0850F8A4 (18,15) --horizontal--> 0x0850FAF4 (21,20)
+  0x0850F8A4 (18,15) --horizontal--> 0x0850FEEC (39,16)
+  0x0850F8A4 (18,15) --vertical--> 0x0851033C (18,14)
+  0x0850F8A4 (18,15) --horizontal--> 0x085103C4 (19,14)
+  0x0850F944 (17,22) --vertical--> 0x0850F9D4 (20,20)
+  0x0850F944 (17,22) --vertical--> 0x08510094 (22,22)
+  0x0850F944 (17,22) --horizontal--> 0x0851033C (18,14)
+  0x0850F9D4 (20,20) --vertical--> 0x0850F944 (17,22)
+  0x0850F9D4 (20,20) --horizontal--> 0x08510754 (27,15)
+  0x0850FA64 (21,16) --horizontal--> 0x0850F774 (17,16)
+  0x0850FA64 (21,16) --vertical--> 0x0850FB9C (28,14)
+  0x0850FAF4 (21,20) --horizontal--> 0x0850F8A4 (18,15)
+  0x0850FAF4 (21,20) --horizontal--> 0x08510904 (37,17)
+  0x0850FB9C (28,14) --horizontal--> 0x0850FA64 (21,16)
+  0x0850FB9C (28,14) --vertical--> 0x0850FC34 (29,13)
+  0x0850FB9C (28,14) --horizontal--> 0x0851000C (22,20)
+  0x0850FC34 (29,13) --vertical--> 0x0850FB9C (28,14)
+  0x0850FC34 (29,13) --horizontal--> 0x0851048C (16,21)
+  0x0850FCC4 (30,16) --horizontal--> 0x0850F4F4 (12,16)
+  0x0850FCC4 (30,16) --vertical--> 0x0850FD6C (35,15)
+  0x0850FD6C (35,15) --horizontal--> 0x0850FCC4 (30,16)
+  0x0850FD6C (35,15) --horizontal--> 0x085102A4 (42,17)
+  0x0850FD6C (35,15) --horizontal--> 0x0851048C (16,21)
+  0x0850FDFC (36,16) --horizontal--> 0x0850F6DC (16,16)
+  0x0850FDFC (36,16) --horizontal--> 0x0851059C (21,15)
+  0x0850FEEC (39,16) --horizontal--> 0x0850F44C (13,15)
+  0x0850FEEC (39,16) --horizontal--> 0x0850F8A4 (18,15)
+  0x0850FEEC (39,16) --horizontal--> 0x0851021C (40,16)
+  0x0850FEEC (39,16) --horizontal--> 0x08510864 (34,18)
+  0x0850FF84 (40,17) --horizontal--> 0x0850F32C (9,21)
+  0x0850FF84 (40,17) --horizontal--> 0x0850F58C (14,21)
+  0x0851000C (22,20) --horizontal--> 0x0850FB9C (28,14)
+  0x0851000C (22,20) --horizontal--> 0x08517380 (23,19)
+  0x08510094 (22,22) --horizontal--> 0x0850F944 (17,22)
+  0x08510094 (22,22) --horizontal--> 0x0851B0FC (23,22)
+  0x0851011C (28,13) --horizontal--> 0x085106CC (27,14)
+  0x0851011C (28,13) --horizontal--> 0x08520160 (26,13)
+  0x085101A4 (36,15) --horizontal--> 0x08510904 (37,17)
+  0x085101A4 (36,15) --horizontal--> 0x08519818 (37,15)
+  0x0851021C (40,16) --horizontal--> 0x0850FEEC (39,16)
+  0x085102A4 (42,17) --horizontal--> 0x0850FD6C (35,15)
+  0x085102A4 (42,17) --horizontal--> 0x08511C54 (43,17)
+  0x0851033C (18,14) --vertical--> 0x0850F8A4 (18,15)
+  0x0851033C (18,14) --horizontal--> 0x0850F944 (17,22)
+  0x085103C4 (19,14) --horizontal--> 0x0850F8A4 (18,15)
+  0x085103C4 (19,14) --horizontal--> 0x08516510 (20,14)
+  0x0851048C (16,21) --horizontal--> 0x0850F3B4 (12,15)
+  0x0851048C (16,21) --vertical--> 0x0850F6DC (16,16)
+  0x0851048C (16,21) --horizontal--> 0x0850F7EC (17,21)
+  0x0851048C (16,21) --horizontal--> 0x0850FC34 (29,13)
+  0x0851048C (16,21) --horizontal--> 0x0850FD6C (35,15)
+  0x08510504 (9,22) --horizontal--> 0x0850F294 (7,21)
+  0x0851059C (21,15) --horizontal--> 0x0850FDFC (36,16)
+  0x0851059C (21,15) --horizontal--> 0x08510984 (39,18)
+  0x08510644 (24,14) --horizontal--> 0x0850F774 (17,16)
+  0x08510644 (24,14) --horizontal--> 0x08510644 (24,14)
+  0x08510644 (24,14) --horizontal--> 0x08510644 (24,14)
+  0x085106CC (27,14) --horizontal--> 0x0851011C (28,13)
+  0x08510754 (27,15) --horizontal--> 0x0850F9D4 (20,20)
+  0x085107D4 (33,18) --horizontal--> 0x0850F4F4 (12,16)
+  0x08510864 (34,18) --horizontal--> 0x0850F60C (15,22)
+  0x08510864 (34,18) --horizontal--> 0x0850FEEC (39,16)
+  0x08510904 (37,17) --horizontal--> 0x0850F58C (14,21)
+  0x08510904 (37,17) --horizontal--> 0x0850FAF4 (21,20)
+  0x08510904 (37,17) --horizontal--> 0x085101A4 (36,15)
+  0x08510984 (39,18) --horizontal--> 0x0851059C (21,15)
+  0x0851192C (41,21) --horizontal--> 0x085119E4 (42,19)
+  0x0851192C (41,21) --horizontal--> 0x0851217C (49,20)
+  0x0851192C (41,21) --horizontal--> 0x08512484 (41,20)
+  0x085119E4 (42,19) --horizontal--> 0x0851192C (41,21)
+  0x08511ABC (42,21) --horizontal--> 0x08511D14 (43,18)
+  0x08511ABC (42,21) --horizontal--> 0x08511D14 (43,18)
+  0x08511B84 (43,13) --vertical--> 0x08511C54 (43,17)
+  0x08511B84 (43,13) --vertical--> 0x08511C54 (43,17)
+  0x08511C54 (43,17) --horizontal--> 0x085102A4 (42,17)
+  0x08511C54 (43,17) --vertical--> 0x08511B84 (43,13)
+  0x08511C54 (43,17) --vertical--> 0x08511B84 (43,13)
+  0x08511C54 (43,17) --vertical--> 0x08511F34 (47,17)
+  0x08511D14 (43,18) --horizontal--> 0x08511ABC (42,21)
+  0x08511D14 (43,18) --horizontal--> 0x08511ABC (42,21)
+  0x08511D14 (43,18) --horizontal--> 0x08511DCC (45,18)
+  0x08511D14 (43,18) --horizontal--> 0x085121FC (42,18)
+  0x08511DCC (45,18) --horizontal--> 0x08511D14 (43,18)
+  0x08511DCC (45,18) --horizontal--> 0x08511DCC (45,18)
+  0x08511DCC (45,18) --horizontal--> 0x08511DCC (45,18)
+  0x08511DCC (45,18) --horizontal--> 0x085123AC (40,20)
+  0x08511E64 (47,15) --vertical--> 0x08511F34 (47,17)
+  0x08511F34 (47,17) --horizontal--> 0x08511C54 (43,17)
+  0x08511F34 (47,17) --vertical--> 0x08511E64 (47,15)
+  0x08511F34 (47,17) --vertical--> 0x08511FE4 (47,20)
+  0x08511F34 (47,17) --vertical--> 0x0851217C (49,20)
+  0x08511FE4 (47,20) --vertical--> 0x08511F34 (47,17)
+  0x08511FE4 (47,20) --horizontal--> 0x085123AC (40,20)
+  0x085120BC (47,21) --horizontal--> 0x08512284 (42,22)
+  0x085120BC (47,21) --horizontal--> 0x08512484 (41,20)
+  0x0851217C (49,20) --horizontal--> 0x0851192C (41,21)
+  0x0851217C (49,20) --vertical--> 0x08511F34 (47,17)
+  0x0851217C (49,20) --horizontal--> 0x085122FC (48,20)
+  0x085121FC (42,18) --horizontal--> 0x08511D14 (43,18)
+  0x08512284 (42,22) --horizontal--> 0x085120BC (47,21)
+  0x08512284 (42,22) --horizontal--> 0x08512F84 (43,22)
+  0x085122FC (48,20) --horizontal--> 0x0851217C (49,20)
+  0x085123AC (40,20) --horizontal--> 0x08511DCC (45,18)
+  0x085123AC (40,20) --horizontal--> 0x08511FE4 (47,20)
+  0x08512484 (41,20) --horizontal--> 0x0851192C (41,21)
+  0x08512484 (41,20) --horizontal--> 0x085120BC (47,21)
+  0x08512BE4 (39,24) --horizontal--> 0x08513414 (40,26)
+  0x08512C8C (40,24) --horizontal--> 0x08512E54 (42,26)
+  0x08512C8C (40,24) --vertical--> 0x08513414 (40,26)
+  0x08512C8C (40,24) --horizontal--> 0x08513564 (45,26)
+  0x08512D24 (42,24) --vertical--> 0x08512F84 (43,22)
+  0x08512D24 (42,24) --vertical--> 0x085131D4 (47,24)
+  0x08512DBC (42,25) --horizontal--> 0x0851301C (43,26)
+  0x08512DBC (42,25) --vertical--> 0x085131D4 (47,24)
+  0x08512E54 (42,26) --horizontal--> 0x08512C8C (40,24)
+  0x08512E54 (42,26) --horizontal--> 0x0851384C (44,23)
+  0x08512EDC (42,27) --horizontal--> 0x08513684 (46,27)
+  0x08512F84 (43,22) --horizontal--> 0x08512284 (42,22)
+  0x08512F84 (43,22) --vertical--> 0x08512D24 (42,24)
+  0x08512F84 (43,22) --horizontal--> 0x08513564 (45,26)
+  0x0851301C (43,26) --horizontal--> 0x08512DBC (42,25)
+  0x0851301C (43,26) --horizontal--> 0x08513564 (45,26)
+  0x085130A4 (47,22) --horizontal--> 0x085134AC (43,27)
+  0x0851312C (47,23) --vertical--> 0x085131D4 (47,24)
+  0x085131D4 (47,24) --horizontal--> 0x08512D24 (42,24)
+  0x085131D4 (47,24) --horizontal--> 0x08512DBC (42,25)
+  0x085131D4 (47,24) --vertical--> 0x0851312C (47,23)
+  0x0851325C (47,26) --horizontal--> 0x085137C4 (46,22)
+  0x085132D4 (39,26) --horizontal--> 0x08513414 (40,26)
+  0x0851335C (39,27) --horizontal--> 0x0851371C (44,22)
+  0x0851335C (39,27) --horizontal--> 0x08521510 (38,27)
+  0x08513414 (40,26) --horizontal--> 0x08512BE4 (39,24)
+  0x08513414 (40,26) --vertical--> 0x08512C8C (40,24)
+  0x08513414 (40,26) --horizontal--> 0x085132D4 (39,26)
+  0x08513414 (40,26) --horizontal--> 0x085137C4 (46,22)
+  0x085134AC (43,27) --horizontal--> 0x085130A4 (47,22)
+  0x085134AC (43,27) --horizontal--> 0x08513564 (45,26)
+  0x08513564 (45,26) --horizontal--> 0x08512C8C (40,24)
+  0x08513564 (45,26) --horizontal--> 0x08512F84 (43,22)
+  0x08513564 (45,26) --horizontal--> 0x0851301C (43,26)
+  0x08513564 (45,26) --horizontal--> 0x085134AC (43,27)
+  0x085135EC (46,26) --horizontal--> 0x0851371C (44,22)
+  0x08513684 (46,27) --horizontal--> 0x08512EDC (42,27)
+  0x08513684 (46,27) --horizontal--> 0x085137C4 (46,22)
+  0x0851371C (44,22) --horizontal--> 0x0851335C (39,27)
+  0x0851371C (44,22) --horizontal--> 0x085135EC (46,26)
+  0x085137C4 (46,22) --horizontal--> 0x0851325C (47,26)
+  0x085137C4 (46,22) --horizontal--> 0x08513414 (40,26)
+  0x085137C4 (46,22) --horizontal--> 0x08513684 (46,27)
+  0x0851384C (44,23) --horizontal--> 0x08512E54 (42,26)
+  0x08513F98 (3,14) --horizontal--> 0x08514A08 (4,15)
+  0x08513F98 (3,14) --horizontal--> 0x08514F98 (9,16)
+  0x08514020 (4,13) --horizontal--> 0x085147D0 (9,14)
+  0x085140C0 (4,14) --horizontal--> 0x08514160 (5,11)
+  0x085140C0 (4,14) --horizontal--> 0x08514EF8 (8,14)
+  0x08514160 (5,11) --horizontal--> 0x085140C0 (4,14)
+  0x08514200 (5,12) --vertical--> 0x085142A8 (5,13)
+  0x08514200 (5,12) --vertical--> 0x08514438 (6,10)
+  0x085142A8 (5,13) --vertical--> 0x08514200 (5,12)
+  0x085142A8 (5,13) --horizontal--> 0x08514860 (9,15)
+  0x085142A8 (5,13) --horizontal--> 0x08514EF8 (8,14)
+  0x08514370 (6,14) --horizontal--> 0x085144D0 (6,16)
+  0x08514370 (6,14) --vertical--> 0x085144D0 (6,16)
+  0x08514370 (6,14) --horizontal--> 0x08514720 (8,11)
+  0x08514370 (6,14) --horizontal--> 0x08514AB0 (6,13)
+  0x08514370 (6,14) --horizontal--> 0x08514AB0 (6,13)
+  0x08514438 (6,10) --vertical--> 0x08514200 (5,12)
+  0x08514438 (6,10) --horizontal--> 0x085145F0 (6,19)
+  0x08514438 (6,10) --horizontal--> 0x085148F8 (9,18)
+  0x085144D0 (6,16) --horizontal--> 0x08514370 (6,14)
+  0x085144D0 (6,16) --vertical--> 0x08514370 (6,14)
+  0x085144D0 (6,16) --vertical--> 0x08514568 (6,18)
+  0x08514568 (6,18) --vertical--> 0x085144D0 (6,16)
+  0x08514568 (6,18) --horizontal--> 0x08514B48 (7,19)
+  0x085145F0 (6,19) --horizontal--> 0x08514438 (6,10)
+  0x08514680 (7,16) --horizontal--> 0x08514EF8 (8,14)
+  0x08514680 (7,16) --horizontal--> 0x08514F98 (9,16)
+  0x08514720 (8,11) --horizontal--> 0x08514370 (6,14)
+  0x085147D0 (9,14) --horizontal--> 0x08514020 (4,13)
+  0x085147D0 (9,14) --vertical--> 0x08514988 (12,13)
+  0x085147D0 (9,14) --vertical--> 0x08514D70 (14,14)
+  0x08514860 (9,15) --horizontal--> 0x0850F3B4 (12,15)
+  0x08514860 (9,15) --horizontal--> 0x085142A8 (5,13)
+  0x085148F8 (9,18) --horizontal--> 0x08514438 (6,10)
+  0x085148F8 (9,18) --horizontal--> 0x08514CE8 (10,19)
+  0x085148F8 (9,18) --horizontal--> 0x08514E28 (5,14)
+  0x08514988 (12,13) --vertical--> 0x085147D0 (9,14)
+  0x08514A08 (4,15) --horizontal--> 0x08513F98 (3,14)
+  0x08514AB0 (6,13) --horizontal--> 0x08514370 (6,14)
+  0x08514AB0 (6,13) --horizontal--> 0x08514370 (6,14)
+  0x08514B48 (7,19) --horizontal--> 0x08514568 (6,18)
+  0x08514B48 (7,19) --horizontal--> 0x08514E28 (5,14)
+  0x08514BF8 (8,13) --horizontal--> 0x08514C70 (9,13)
+  0x08514BF8 (8,13) --horizontal--> 0x08514EF8 (8,14)
+  0x08514BF8 (8,13) --vertical--> 0x08514EF8 (8,14)
+  0x08514C70 (9,13) --horizontal--> 0x08514BF8 (8,13)
+  0x08514CE8 (10,19) --horizontal--> 0x085148F8 (9,18)
+  0x08514D70 (14,14) --horizontal--> 0x085147D0 (9,14)
+  0x08514D70 (14,14) --horizontal--> 0x08515CD0 (15,13)
+  0x08514E28 (5,14) --horizontal--> 0x085148F8 (9,18)
+  0x08514E28 (5,14) --horizontal--> 0x08514B48 (7,19)
+  0x08514E28 (5,14) --horizontal--> 0x08515038 (11,16)
+  0x08514EF8 (8,14) --horizontal--> 0x085140C0 (4,14)
+  0x08514EF8 (8,14) --horizontal--> 0x085142A8 (5,13)
+  0x08514EF8 (8,14) --horizontal--> 0x08514680 (7,16)
+  0x08514EF8 (8,14) --horizontal--> 0x08514BF8 (8,13)
+  0x08514EF8 (8,14) --vertical--> 0x08514BF8 (8,13)
+  0x08514F98 (9,16) --horizontal--> 0x08513F98 (3,14)
+  0x08514F98 (9,16) --horizontal--> 0x08514680 (7,16)
+  0x08515038 (11,16) --horizontal--> 0x08514E28 (5,14)
+  0x08515038 (11,16) --horizontal--> 0x085150C8 (7,17)
+  0x085150C8 (7,17) --vertical--> 0x08515038 (11,16)
+  0x08515AF0 (12,9) --vertical--> 0x08515B90 (12,10)
+  0x08515B90 (12,10) --vertical--> 0x08515AF0 (12,9)
+  0x08515B90 (12,10) --horizontal--> 0x085163E0 (20,10)
+  0x08515C30 (14,11) --horizontal--> 0x085163E0 (20,10)
+  0x08515C30 (14,11) --horizontal--> 0x085165C0 (22,10)
+  0x08515CD0 (15,13) --horizontal--> 0x08514D70 (14,14)
+  0x08515CD0 (15,13) --horizontal--> 0x08515DB0 (16,10)
+  0x08515DB0 (16,10) --horizontal--> 0x08515CD0 (15,13)
+  0x08515DB0 (16,10) --vertical--> 0x08515E58 (16,14)
+  0x08515DB0 (16,10) --horizontal--> 0x08515EF0 (17,10)
+  0x08515DB0 (16,10) --horizontal--> 0x085160D8 (17,14)
+  0x08515DB0 (16,10) --horizontal--> 0x08516200 (18,10)
+  0x08515DB0 (16,10) --horizontal--> 0x08516768 (15,10)
+  0x08515E58 (16,14) --vertical--> 0x08515DB0 (16,10)
+  0x08515E58 (16,14) --horizontal--> 0x08516468 (25,13)
+  0x08515EF0 (17,10) --horizontal--> 0x08515DB0 (16,10)
+  0x08515EF0 (17,10) --horizontal--> 0x085166F0 (23,13)
+  0x08515F88 (17,11) --horizontal--> 0x08516200 (18,10)
+  0x08516040 (17,13) --vertical--> 0x08516510 (20,14)
+  0x08516040 (17,13) --vertical--> 0x085165C0 (22,10)
+  0x08516040 (17,13) --vertical--> 0x08516648 (21,14)
+  0x08516040 (17,13) --vertical--> 0x085166F0 (23,13)
+  0x085160D8 (17,14) --horizontal--> 0x08515DB0 (16,10)
+  0x08516168 (18,5) --vertical--> 0x085163E0 (20,10)
+  0x08516200 (18,10) --horizontal--> 0x08515DB0 (16,10)
+  0x08516200 (18,10) --horizontal--> 0x08515F88 (17,11)
+  0x08516288 (18,11) --vertical--> 0x085163E0 (20,10)
+  0x08516320 (18,12) --vertical--> 0x085165C0 (22,10)
+  0x08516320 (18,12) --horizontal--> 0x085167E8 (17,12)
+  0x085163E0 (20,10) --horizontal--> 0x08515B90 (12,10)
+  0x085163E0 (20,10) --horizontal--> 0x08515C30 (14,11)
+  0x085163E0 (20,10) --vertical--> 0x08516168 (18,5)
+  0x085163E0 (20,10) --horizontal--> 0x08516288 (18,11)
+  0x08516468 (25,13) --horizontal--> 0x08515E58 (16,14)
+  0x08516468 (25,13) --horizontal--> 0x08520160 (26,13)
+  0x08516510 (20,14) --horizontal--> 0x085103C4 (19,14)
+  0x08516510 (20,14) --vertical--> 0x08516040 (17,13)
+  0x085165C0 (22,10) --horizontal--> 0x08515C30 (14,11)
+  0x085165C0 (22,10) --vertical--> 0x08516040 (17,13)
+  0x085165C0 (22,10) --horizontal--> 0x08516320 (18,12)
+  0x08516648 (21,14) --vertical--> 0x08516040 (17,13)
+  0x085166F0 (23,13) --horizontal--> 0x08515EF0 (17,10)
+  0x085166F0 (23,13) --horizontal--> 0x08516040 (17,13)
+  0x08516768 (15,10) --horizontal--> 0x08515DB0 (16,10)
+  0x085167E8 (17,12) --horizontal--> 0x08516320 (18,12)
+  0x085172B8 (23,17) --horizontal--> 0x08517380 (23,19)
+  0x085172B8 (23,17) --vertical--> 0x08517380 (23,19)
+  0x085172B8 (23,17) --vertical--> 0x08517380 (23,19)
+  0x085172B8 (23,17) --horizontal--> 0x085175A8 (5,4)
+  0x085172B8 (23,17) --horizontal--> 0x08517AE0 (12,2)
+  0x08517380 (23,19) --horizontal--> 0x0851000C (22,20)
+  0x08517380 (23,19) --horizontal--> 0x085172B8 (23,17)
+  0x08517380 (23,19) --vertical--> 0x085172B8 (23,17)
+  0x08517380 (23,19) --vertical--> 0x085172B8 (23,17)
+  0x08517380 (23,19) --horizontal--> 0x08517828 (33,1)
+  0x08517448 (26,17) --horizontal--> 0x08517510 (26,19)
+  0x08517448 (26,17) --vertical--> 0x08517510 (26,19)
+  0x08517448 (26,17) --vertical--> 0x08517510 (26,19)
+  0x08517448 (26,17) --horizontal--> 0x08517828 (33,1)
+  0x08517448 (26,17) --horizontal--> 0x085178C0 (46,9)
+  0x08517510 (26,19) --horizontal--> 0x08517448 (26,17)
+  0x08517510 (26,19) --vertical--> 0x08517448 (26,17)
+  0x08517510 (26,19) --vertical--> 0x08517448 (26,17)
+  0x08517510 (26,19) --horizontal--> 0x08517A48 (29,20)
+  0x08517510 (26,19) --horizontal--> 0x08517AE0 (12,2)
+  0x085175A8 (5,4) --horizontal--> 0x085172B8 (23,17)
+  0x085175A8 (5,4) --vertical--> 0x08517660 (19,0)
+  0x08517660 (19,0) --horizontal--> 0x085175A8 (5,4)
+  0x08517660 (19,0) --horizontal--> 0x085178C0 (46,9)
+  0x08517660 (19,0) --vertical--> 0x085179D0 (19,1)
+  0x08517828 (33,1) --horizontal--> 0x08517380 (23,19)
+  0x08517828 (33,1) --horizontal--> 0x08517448 (26,17)
+  0x085178C0 (46,9) --horizontal--> 0x08517448 (26,17)
+  0x085178C0 (46,9) --horizontal--> 0x08517958 (41,6)
+  0x08517958 (41,6) --horizontal--> 0x08517660 (19,0)
+  0x08517958 (41,6) --horizontal--> 0x085198A0 (40,7)
+  0x085179D0 (19,1) --horizontal--> 0x08517660 (19,0)
+  0x08517A48 (29,20) --horizontal--> 0x08517510 (26,19)
+  0x08517AE0 (12,2) --horizontal--> 0x085172B8 (23,17)
+  0x08517AE0 (12,2) --horizontal--> 0x08517510 (26,19)
+  0x08518400 (33,7) --horizontal--> 0x085198A0 (40,7)
+  0x08518400 (33,7) --horizontal--> 0x08520B08 (32,7)
+  0x08518490 (33,12) --horizontal--> 0x08518658 (34,10)
+  0x08518520 (33,13) --horizontal--> 0x08518988 (35,13)
+  0x08518520 (33,13) --horizontal--> 0x08519030 (35,7)
+  0x085185B0 (33,15) --horizontal--> 0x085188F0 (35,12)
+  0x08518658 (34,10) --horizontal--> 0x08518490 (33,12)
+  0x08518658 (34,10) --horizontal--> 0x08518710 (34,12)
+  0x08518658 (34,10) --horizontal--> 0x08518F78 (37,5)
+  0x08518710 (34,12) --horizontal--> 0x08518658 (34,10)
+  0x08518710 (34,12) --horizontal--> 0x085187A0 (34,14)
+  0x08518710 (34,12) --horizontal--> 0x08518AC8 (38,7)
+  0x08518710 (34,12) --horizontal--> 0x08519030 (35,7)
+  0x085187A0 (34,14) --horizontal--> 0x08518710 (34,12)
+  0x085187A0 (34,14) --horizontal--> 0x085193D0 (35,10)
+  0x08518838 (35,5) --horizontal--> 0x08519160 (37,7)
+  0x08518838 (35,5) --horizontal--> 0x085195C0 (36,11)
+  0x085188F0 (35,12) --horizontal--> 0x085185B0 (33,15)
+  0x085188F0 (35,12) --vertical--> 0x085195C0 (36,11)
+  0x085188F0 (35,12) --horizontal--> 0x08519668 (37,11)
+  0x08518988 (35,13) --horizontal--> 0x08518520 (33,13)
+  0x08518A30 (38,14) --horizontal--> 0x08518B70 (38,10)
+  0x08518A30 (38,14) --horizontal--> 0x08518DA8 (39,15)
+  0x08518A30 (38,14) --horizontal--> 0x08519668 (37,11)
+  0x08518AC8 (38,7) --horizontal--> 0x08518710 (34,12)
+  0x08518AC8 (38,7) --horizontal--> 0x085190C8 (36,7)
+  0x08518B70 (38,10) --horizontal--> 0x08518A30 (38,14)
+  0x08518B70 (38,10) --horizontal--> 0x08518C18 (38,12)
+  0x08518B70 (38,10) --horizontal--> 0x08518D28 (39,11)
+  0x08518C18 (38,12) --horizontal--> 0x08518B70 (38,10)
+  0x08518C18 (38,12) --horizontal--> 0x08518C18 (38,12)
+  0x08518C18 (38,12) --horizontal--> 0x08518C18 (38,12)
+  0x08518CB0 (39,13) --horizontal--> 0x085191F8 (35,8)
+  0x08518CB0 (39,13) --horizontal--> 0x08519508 (35,11)
+  0x08518D28 (39,11) --horizontal--> 0x08518B70 (38,10)
+  0x08518DA8 (39,15) --horizontal--> 0x08518A30 (38,14)
+  0x08518E38 (34,5) --horizontal--> 0x08518F78 (37,5)
+  0x08518ED0 (35,6) --vertical--> 0x08519030 (35,7)
+  0x08518ED0 (35,6) --horizontal--> 0x08519290 (36,9)
+  0x08518F78 (37,5) --horizontal--> 0x08518658 (34,10)
+  0x08518F78 (37,5) --horizontal--> 0x08518E38 (34,5)
+  0x08518F78 (37,5) --horizontal--> 0x085196E0 (38,5)
+  0x08519030 (35,7) --horizontal--> 0x08518520 (33,13)
+  0x08519030 (35,7) --horizontal--> 0x08518710 (34,12)
+  0x08519030 (35,7) --vertical--> 0x08518ED0 (35,6)
+  0x085190C8 (36,7) --horizontal--> 0x08518AC8 (38,7)
+  0x085190C8 (36,7) --horizontal--> 0x085191F8 (35,8)
+  0x08519160 (37,7) --horizontal--> 0x08518838 (35,5)
+  0x08519160 (37,7) --vertical--> 0x08519328 (37,9)
+  0x085191F8 (35,8) --horizontal--> 0x08518CB0 (39,13)
+  0x085191F8 (35,8) --horizontal--> 0x085190C8 (36,7)
+  0x08519290 (36,9) --horizontal--> 0x08518ED0 (35,6)
+  0x08519290 (36,9) --horizontal--> 0x08519460 (33,11)
+  0x08519328 (37,9) --vertical--> 0x08519160 (37,7)
+  0x08519328 (37,9) --horizontal--> 0x08519508 (35,11)
+  0x085193D0 (35,10) --horizontal--> 0x085187A0 (34,14)
+  0x085193D0 (35,10) --horizontal--> 0x08519818 (37,15)
+  0x08519460 (33,11) --horizontal--> 0x08519290 (36,9)
+  0x08519508 (35,11) --horizontal--> 0x08518CB0 (39,13)
+  0x08519508 (35,11) --horizontal--> 0x08519328 (37,9)
+  0x085195C0 (36,11) --horizontal--> 0x08518838 (35,5)
+  0x085195C0 (36,11) --vertical--> 0x085188F0 (35,12)
+  0x085195C0 (36,11) --horizontal--> 0x08519770 (39,12)
+  0x08519668 (37,11) --horizontal--> 0x085188F0 (35,12)
+  0x08519668 (37,11) --horizontal--> 0x08518A30 (38,14)
+  0x085196E0 (38,5) --horizontal--> 0x08518F78 (37,5)
+  0x08519770 (39,12) --horizontal--> 0x085195C0 (36,11)
+  0x08519818 (37,15) --horizontal--> 0x085101A4 (36,15)
+  0x08519818 (37,15) --horizontal--> 0x085193D0 (35,10)
+  0x085198A0 (40,7) --horizontal--> 0x08517958 (41,6)
+  0x085198A0 (40,7) --horizontal--> 0x08518400 (33,7)
+  0x0851A584 (5,22) --horizontal--> 0x0850F1E4 (6,22)
+  0x0851A584 (5,22) --horizontal--> 0x0851BB4C (36,22)
+  0x0851A624 (6,23) --vertical--> 0x0851A6A4 (12,22)
+  0x0851A624 (6,23) --vertical--> 0x0851A88C (15,24)
+  0x0851A624 (6,23) --horizontal--> 0x0851C26C (25,25)
+  0x0851A6A4 (12,22) --vertical--> 0x0851A624 (6,23)
+  0x0851A724 (14,25) --horizontal--> 0x0851C63C (18,30)
+  0x0851A7EC (14,31) --horizontal--> 0x0851A7EC (14,31)
+  0x0851A7EC (14,31) --horizontal--> 0x0851A7EC (14,31)
+  0x0851A7EC (14,31) --horizontal--> 0x0851B34C (27,29)
+  0x0851A88C (15,24) --vertical--> 0x0851A624 (6,23)
+  0x0851A88C (15,24) --horizontal--> 0x0851AFBC (32,27)
+  0x0851A88C (15,24) --horizontal--> 0x0851C584 (24,30)
+  0x0851A934 (16,28) --horizontal--> 0x0851B68C (30,21)
+  0x0851A9EC (15,31) --horizontal--> 0x0851C32C (26,25)
+  0x0851A9EC (15,31) --horizontal--> 0x0851C77C (32,25)
+  0x0851AA94 (15,32) --horizontal--> 0x0851AD0C (17,24)
+  0x0851AB3C (15,34) --horizontal--> 0x0851BD0C (30,25)
+  0x0851AC14 (16,31) --horizontal--> 0x0851B05C (19,34)
+  0x0851AC14 (16,31) --horizontal--> 0x0851B9CC (33,22)
+  0x0851AC14 (16,31) --horizontal--> 0x0851BD0C (30,25)
+  0x0851AC14 (16,31) --horizontal--> 0x0851C4CC (22,28)
+  0x0851AD0C (17,24) --horizontal--> 0x0851AA94 (15,32)
+  0x0851AD0C (17,24) --vertical--> 0x0851ADD4 (17,31)
+  0x0851AD0C (17,24) --horizontal--> 0x0851AE84 (17,34)
+  0x0851AD0C (17,24) --horizontal--> 0x0851BD0C (30,25)
+  0x0851AD0C (17,24) --horizontal--> 0x0851BE6C (23,33)
+  0x0851AD0C (17,24) --horizontal--> 0x0851C0D4 (18,27)
+  0x0851ADD4 (17,31) --vertical--> 0x0851AD0C (17,24)
+  0x0851ADD4 (17,31) --vertical--> 0x0851B294 (25,29)
+  0x0851ADD4 (17,31) --horizontal--> 0x0851BF1C (24,34)
+  0x0851AE84 (17,34) --horizontal--> 0x0851AD0C (17,24)
+  0x0851AE84 (17,34) --horizontal--> 0x0851BFD4 (25,33)
+  0x0851AF14 (18,24) --vertical--> 0x0851B19C (23,25)
+  0x0851AF14 (18,24) --horizontal--> 0x0851B294 (25,29)
+  0x0851AFBC (32,27) --horizontal--> 0x0851A88C (15,24)
+  0x0851B05C (19,34) --horizontal--> 0x0851AC14 (16,31)
+  0x0851B05C (19,34) --vertical--> 0x0851BE6C (23,33)
+  0x0851B0FC (23,22) --horizontal--> 0x08510094 (22,22)
+  0x0851B0FC (23,22) --vertical--> 0x0851B19C (23,25)
+  0x0851B0FC (23,22) --vertical--> 0x0851B524 (28,22)
+  0x0851B19C (23,25) --horizontal--> 0x0851AF14 (18,24)
+  0x0851B19C (23,25) --vertical--> 0x0851B0FC (23,22)
+  0x0851B19C (23,25) --horizontal--> 0x0851C94C (27,34)
+  0x0851B294 (25,29) --horizontal--> 0x0851ADD4 (17,31)
+  0x0851B294 (25,29) --horizontal--> 0x0851AF14 (18,24)
+  0x0851B294 (25,29) --horizontal--> 0x0851BF1C (24,34)
+  0x0851B294 (25,29) --horizontal--> 0x0851C154 (24,29)
+  0x0851B294 (25,29) --horizontal--> 0x0851CA1C (28,33)
+  0x0851B34C (27,29) --horizontal--> 0x0851A7EC (14,31)
+  0x0851B34C (27,29) --horizontal--> 0x0851C32C (26,25)
+  0x0851B3F4 (27,31) --horizontal--> 0x0851CA1C (28,33)
+  0x0851B494 (33,34) --horizontal--> 0x0851CB6C (29,34)
+  0x0851B524 (28,22) --horizontal--> 0x0851B0FC (23,22)
+  0x0851B524 (28,22) --horizontal--> 0x0851C7FC (27,26)
+  0x0851B5DC (29,25) --horizontal--> 0x0851CA1C (28,33)
+  0x0851B68C (30,21) --horizontal--> 0x0851A934 (16,28)
+  0x0851B68C (30,21) --horizontal--> 0x0851BD0C (30,25)
+  0x0851B68C (30,21) --vertical--> 0x0851BD0C (30,25)
+  0x0851B754 (32,22) --horizontal--> 0x0851BFD4 (25,33)
+  0x0851B754 (32,22) --horizontal--> 0x0851CA1C (28,33)
+  0x0851B81C (32,29) --horizontal--> 0x0851C94C (27,34)
+  0x0851B81C (32,29) --horizontal--> 0x08521890 (33,29)
+  0x0851B8D4 (34,20) --vertical--> 0x0851B9CC (33,22)
+  0x0851B9CC (33,22) --horizontal--> 0x0851AC14 (16,31)
+  0x0851B9CC (33,22) --vertical--> 0x0851B8D4 (34,20)
+  0x0851B9CC (33,22) --vertical--> 0x0851BA94 (35,25)
+  0x0851B9CC (33,22) --horizontal--> 0x0851C26C (25,25)
+  0x0851B9CC (33,22) --vertical--> 0x0851C77C (32,25)
+  0x0851BA94 (35,25) --vertical--> 0x0851B9CC (33,22)
+  0x0851BA94 (35,25) --horizontal--> 0x0851CABC (29,33)
+  0x0851BB4C (36,22) --horizontal--> 0x0851A584 (5,22)
+  0x0851BC04 (36,26) --horizontal--> 0x0851BD0C (30,25)
+  0x0851BD0C (30,25) --horizontal--> 0x0851AB3C (15,34)
+  0x0851BD0C (30,25) --horizontal--> 0x0851AC14 (16,31)
+  0x0851BD0C (30,25) --horizontal--> 0x0851AD0C (17,24)
+  0x0851BD0C (30,25) --horizontal--> 0x0851B68C (30,21)
+  0x0851BD0C (30,25) --vertical--> 0x0851B68C (30,21)
+  0x0851BD0C (30,25) --horizontal--> 0x0851BC04 (36,26)
+  0x0851BD9C (19,33) --vertical--> 0x0851BE6C (23,33)
+  0x0851BE6C (23,33) --horizontal--> 0x0851AD0C (17,24)
+  0x0851BE6C (23,33) --horizontal--> 0x0851B05C (19,34)
+  0x0851BE6C (23,33) --horizontal--> 0x0851BD9C (19,33)
+  0x0851BE6C (23,33) --horizontal--> 0x0851C1CC (24,33)
+  0x0851BF1C (24,34) --horizontal--> 0x0851ADD4 (17,31)
+  0x0851BF1C (24,34) --horizontal--> 0x0851B294 (25,29)
+  0x0851BFD4 (25,33) --horizontal--> 0x0851AE84 (17,34)
+  0x0851BFD4 (25,33) --horizontal--> 0x0851B754 (32,22)
+  0x0851C05C (13,31) --horizontal--> 0x0851C3F4 (24,28)
+  0x0851C05C (13,31) --horizontal--> 0x0851F0B0 (12,31)
+  0x0851C0D4 (18,27) --horizontal--> 0x0851AD0C (17,24)
+  0x0851C154 (24,29) --horizontal--> 0x0851B294 (25,29)
+  0x0851C1CC (24,33) --horizontal--> 0x0851BE6C (23,33)
+  0x0851C26C (25,25) --horizontal--> 0x0851A624 (6,23)
+  0x0851C26C (25,25) --horizontal--> 0x0851B9CC (33,22)
+  0x0851C32C (26,25) --horizontal--> 0x0851A9EC (15,31)
+  0x0851C32C (26,25) --horizontal--> 0x0851B34C (27,29)
+  0x0851C32C (26,25) --horizontal--> 0x0851C6B4 (27,28)
+  0x0851C32C (26,25) --horizontal--> 0x0851C89C (27,33)
+  0x0851C3F4 (24,28) --horizontal--> 0x0851C05C (13,31)
+  0x0851C3F4 (24,28) --horizontal--> 0x0851C584 (24,30)
+  0x0851C4CC (22,28) --horizontal--> 0x0851AC14 (16,31)
+  0x0851C4CC (22,28) --horizontal--> 0x0851C63C (18,30)
+  0x0851C4CC (22,28) --horizontal--> 0x0851CB6C (29,34)
+  0x0851C584 (24,30) --horizontal--> 0x0851A88C (15,24)
+  0x0851C584 (24,30) --horizontal--> 0x0851C3F4 (24,28)
+  0x0851C63C (18,30) --horizontal--> 0x0851A724 (14,25)
+  0x0851C63C (18,30) --vertical--> 0x0851C4CC (22,28)
+  0x0851C6B4 (27,28) --horizontal--> 0x0851C32C (26,25)
+  0x0851C77C (32,25) --horizontal--> 0x0851A9EC (15,31)
+  0x0851C77C (32,25) --vertical--> 0x0851B9CC (33,22)
+  0x0851C7FC (27,26) --horizontal--> 0x0851B524 (28,22)
+  0x0851C89C (27,33) --horizontal--> 0x0851C32C (26,25)
+  0x0851C94C (27,34) --horizontal--> 0x0851B19C (23,25)
+  0x0851C94C (27,34) --horizontal--> 0x0851B81C (32,29)
+  0x0851CA1C (28,33) --horizontal--> 0x0851B294 (25,29)
+  0x0851CA1C (28,33) --horizontal--> 0x0851B3F4 (27,31)
+  0x0851CA1C (28,33) --horizontal--> 0x0851B5DC (29,25)
+  0x0851CA1C (28,33) --horizontal--> 0x0851B754 (32,22)
+  0x0851CABC (29,33) --horizontal--> 0x0851BA94 (35,25)
+  0x0851CB6C (29,34) --vertical--> 0x0851B494 (33,34)
+  0x0851CB6C (29,34) --horizontal--> 0x0851C4CC (22,28)
+  0x0851E490 (1,31) --horizontal--> 0x0851E7F8 (4,29)
+  0x0851E528 (2,31) --horizontal--> 0x0851EB68 (5,31)
+  0x0851E528 (2,31) --horizontal--> 0x0851F018 (10,29)
+  0x0851E5E0 (3,25) --vertical--> 0x0851E688 (3,28)
+  0x0851E5E0 (3,25) --horizontal--> 0x0851EA38 (5,29)
+  0x0851E5E0 (3,25) --horizontal--> 0x0851EAD0 (5,30)
+  0x0851E5E0 (3,25) --horizontal--> 0x0851EF80 (10,25)
+  0x0851E688 (3,28) --vertical--> 0x0851E5E0 (3,25)
+  0x0851E688 (3,28) --vertical--> 0x0851E730 (3,29)
+  0x0851E688 (3,28) --horizontal--> 0x0851F0B0 (12,31)
+  0x0851E730 (3,29) --vertical--> 0x0851E688 (3,28)
+  0x0851E730 (3,29) --horizontal--> 0x0851E918 (5,26)
+  0x0851E730 (3,29) --horizontal--> 0x0851F128 (2,29)
+  0x0851E7F8 (4,29) --horizontal--> 0x0851E490 (1,31)
+  0x0851E7F8 (4,29) --horizontal--> 0x0851E880 (5,25)
+  0x0851E7F8 (4,29) --horizontal--> 0x0851EC00 (6,28)
+  0x0851E7F8 (4,29) --horizontal--> 0x0851ECB8 (8,28)
+  0x0851E7F8 (4,29) --horizontal--> 0x0851ED60 (9,25)
+  0x0851E880 (5,25) --horizontal--> 0x0851E7F8 (4,29)
+  0x0851E918 (5,26) --horizontal--> 0x0851E730 (3,29)
+  0x0851E918 (5,26) --vertical--> 0x0851ED60 (9,25)
+  0x0851E9A0 (5,27) --horizontal--> 0x0851EC00 (6,28)
+  0x0851EA38 (5,29) --horizontal--> 0x0851E5E0 (3,25)
+  0x0851EA38 (5,29) --vertical--> 0x0851EDE8 (9,29)
+  0x0851EAD0 (5,30) --horizontal--> 0x0851E5E0 (3,25)
+  0x0851EAD0 (5,30) --vertical--> 0x0851EE70 (9,30)
+  0x0851EB68 (5,31) --horizontal--> 0x0851E528 (2,31)
+  0x0851EB68 (5,31) --vertical--> 0x0851EEF8 (9,31)
+  0x0851EC00 (6,28) --horizontal--> 0x0851E7F8 (4,29)
+  0x0851EC00 (6,28) --horizontal--> 0x0851E9A0 (5,27)
+  0x0851ECB8 (8,28) --horizontal--> 0x0851E7F8 (4,29)
+  0x0851ECB8 (8,28) --vertical--> 0x0851ED60 (9,25)
+  0x0851ECB8 (8,28) --vertical--> 0x0851F018 (10,29)
+  0x0851ECB8 (8,28) --horizontal--> 0x0851F1A8 (11,28)
+  0x0851ED60 (9,25) --horizontal--> 0x0851E7F8 (4,29)
+  0x0851ED60 (9,25) --horizontal--> 0x0851E918 (5,26)
+  0x0851ED60 (9,25) --vertical--> 0x0851ECB8 (8,28)
+  0x0851EDE8 (9,29) --horizontal--> 0x0851EA38 (5,29)
+  0x0851EE70 (9,30) --horizontal--> 0x0851EAD0 (5,30)
+  0x0851EEF8 (9,31) --horizontal--> 0x0851EB68 (5,31)
+  0x0851EF80 (10,25) --horizontal--> 0x0851E5E0 (3,25)
+  0x0851F018 (10,29) --horizontal--> 0x0851E528 (2,31)
+  0x0851F018 (10,29) --vertical--> 0x0851ECB8 (8,28)
+  0x0851F0B0 (12,31) --horizontal--> 0x0851C05C (13,31)
+  0x0851F0B0 (12,31) --horizontal--> 0x0851E688 (3,28)
+  0x0851F128 (2,29) --horizontal--> 0x0851E730 (3,29)
+  0x0851F1A8 (11,28) --horizontal--> 0x0851ECB8 (8,28)
+  0x0851FC28 (24,9) --vertical--> 0x0851FCD8 (24,10)
+  0x0851FCD8 (24,10) --vertical--> 0x0851FC28 (24,9)
+  0x0851FCD8 (24,10) --horizontal--> 0x08520680 (29,5)
+  0x0851FCD8 (24,10) --horizontal--> 0x08520810 (30,10)
+  0x0851FE20 (25,9) --horizontal--> 0x0851FF60 (26,10)
+  0x0851FE20 (25,9) --vertical--> 0x08520A80 (24,5)
+  0x0851FEC0 (27,9) --horizontal--> 0x08520240 (28,4)
+  0x0851FF60 (26,10) --horizontal--> 0x0851FE20 (25,9)
+  0x0851FF60 (26,10) --horizontal--> 0x08520940 (31,12)
+  0x08520000 (26,11) --vertical--> 0x085200B0 (26,12)
+  0x08520000 (26,11) --horizontal--> 0x08520320 (28,6)
+  0x085200B0 (26,12) --vertical--> 0x08520000 (26,11)
+  0x085200B0 (26,12) --vertical--> 0x08520160 (26,13)
+  0x085200B0 (26,12) --horizontal--> 0x08520810 (30,10)
+  0x08520160 (26,13) --horizontal--> 0x0851011C (28,13)
+  0x08520160 (26,13) --horizontal--> 0x08516468 (25,13)
+  0x08520160 (26,13) --vertical--> 0x085200B0 (26,12)
+  0x08520240 (28,4) --horizontal--> 0x0851FEC0 (27,9)
+  0x08520240 (28,4) --vertical--> 0x08520320 (28,6)
+  0x08520240 (28,4) --horizontal--> 0x08520490 (28,10)
+  0x08520240 (28,4) --horizontal--> 0x08520A80 (24,5)
+  0x08520320 (28,6) --horizontal--> 0x08520000 (26,11)
+  0x08520320 (28,6) --vertical--> 0x08520240 (28,4)
+  0x08520320 (28,6) --vertical--> 0x085203E0 (28,8)
+  0x08520320 (28,6) --horizontal--> 0x08520A80 (24,5)
+  0x085203E0 (28,8) --vertical--> 0x08520320 (28,6)
+  0x085203E0 (28,8) --vertical--> 0x08520490 (28,10)
+  0x085203E0 (28,8) --horizontal--> 0x08520A80 (24,5)
+  0x08520490 (28,10) --horizontal--> 0x08520240 (28,4)
+  0x08520490 (28,10) --vertical--> 0x085203E0 (28,8)
+  0x08520490 (28,10) --horizontal--> 0x08520B08 (32,7)
+  0x08520540 (28,11) --horizontal--> 0x08520740 (29,7)
+  0x08520540 (28,11) --horizontal--> 0x08520810 (30,10)
+  0x085205E0 (29,4) --horizontal--> 0x08520810 (30,10)
+  0x08520680 (29,5) --horizontal--> 0x0851FCD8 (24,10)
+  0x08520740 (29,7) --horizontal--> 0x08520540 (28,11)
+  0x08520740 (29,7) --horizontal--> 0x085208A0 (31,10)
+  0x08520810 (30,10) --horizontal--> 0x0851FCD8 (24,10)
+  0x08520810 (30,10) --horizontal--> 0x085200B0 (26,12)
+  0x08520810 (30,10) --horizontal--> 0x08520540 (28,11)
+  0x08520810 (30,10) --horizontal--> 0x085205E0 (29,4)
+  0x08520810 (30,10) --horizontal--> 0x08520B88 (31,11)
+  0x085208A0 (31,10) --horizontal--> 0x08520740 (29,7)
+  0x08520940 (31,12) --horizontal--> 0x0851FF60 (26,10)
+  0x08520A80 (24,5) --vertical--> 0x0851FE20 (25,9)
+  0x08520A80 (24,5) --vertical--> 0x08520240 (28,4)
+  0x08520A80 (24,5) --vertical--> 0x08520320 (28,6)
+  0x08520A80 (24,5) --vertical--> 0x085203E0 (28,8)
+  0x08520B08 (32,7) --horizontal--> 0x08518400 (33,7)
+  0x08520B08 (32,7) --horizontal--> 0x08520490 (28,10)
+  0x08520B88 (31,11) --horizontal--> 0x08520810 (30,10)
+  0x08521478 (34,29) --vertical--> 0x085215B8 (38,28)
+  0x08521478 (34,29) --horizontal--> 0x08521AF0 (37,32)
+  0x08521510 (38,27) --horizontal--> 0x0851335C (39,27)
+  0x08521510 (38,27) --vertical--> 0x085215B8 (38,28)
+  0x085215B8 (38,28) --horizontal--> 0x08521478 (34,29)
+  0x085215B8 (38,28) --vertical--> 0x08521510 (38,27)
+  0x085215B8 (38,28) --horizontal--> 0x08521808 (38,32)
+  0x08521650 (39,29) --horizontal--> 0x085216D8 (42,31)
+  0x08521650 (39,29) --vertical--> 0x08521780 (43,30)
+  0x085216D8 (42,31) --horizontal--> 0x08521650 (39,29)
+  0x08521780 (43,30) --vertical--> 0x08521650 (39,29)
+  0x08521780 (43,30) --horizontal--> 0x08521A58 (38,33)
+  0x08521780 (43,30) --horizontal--> 0x08521AF0 (37,32)
+  0x08521808 (38,32) --horizontal--> 0x085215B8 (38,28)
+  0x08521890 (33,29) --horizontal--> 0x0851B81C (32,29)
+  0x08521890 (33,29) --horizontal--> 0x08521928 (46,31)
+  0x08521928 (46,31) --horizontal--> 0x08521890 (33,29)
+  0x08521928 (46,31) --vertical--> 0x085219C0 (46,32)
+  0x085219C0 (46,32) --vertical--> 0x08521928 (46,31)
+  0x085219C0 (46,32) --horizontal--> 0x08521A58 (38,33)
+  0x08521A58 (38,33) --horizontal--> 0x08521780 (43,30)
+  0x08521A58 (38,33) --vertical--> 0x085219C0 (46,32)
+  0x08521AF0 (37,32) --horizontal--> 0x08521478 (34,29)
+  0x08521AF0 (37,32) --horizontal--> 0x08521780 (43,30)
+  0x08521EAC (1,37) --horizontal--> 0x08522104 (2,37)
+  0x08521F24 (1,40) --horizontal--> 0x085221C4 (2,40)
+  0x08521FBC (1,41) --vertical--> 0x0852205C (1,42)
+  0x08521FBC (1,41) --horizontal--> 0x085221C4 (2,40)
+  0x0852205C (1,42) --vertical--> 0x08521FBC (1,41)
+  0x0852205C (1,42) --horizontal--> 0x0852241C (3,43)
+  0x08522104 (2,37) --horizontal--> 0x08521EAC (1,37)
+  0x08522104 (2,37) --horizontal--> 0x0852225C (3,37)
+  0x08522104 (2,37) --horizontal--> 0x08522B6C (1,38)
+  0x085221C4 (2,40) --horizontal--> 0x08521F24 (1,40)
+  0x085221C4 (2,40) --horizontal--> 0x08521FBC (1,41)
+  0x085221C4 (2,40) --vertical--> 0x08523424 (2,39)
+  0x0852225C (3,37) --horizontal--> 0x08522104 (2,37)
+  0x0852225C (3,37) --horizontal--> 0x085225E4 (5,37)
+  0x085222F4 (3,38) --vertical--> 0x0852238C (3,40)
+  0x085222F4 (3,38) --horizontal--> 0x085224B4 (4,38)
+  0x0852238C (3,40) --vertical--> 0x085222F4 (3,38)
+  0x0852238C (3,40) --horizontal--> 0x08522814 (5,42)
+  0x0852241C (3,43) --horizontal--> 0x0852205C (1,42)
+  0x0852241C (3,43) --vertical--> 0x085234BC (8,43)
+  0x085224B4 (4,38) --horizontal--> 0x085222F4 (3,38)
+  0x085224B4 (4,38) --horizontal--> 0x0852292C (6,38)
+  0x0852253C (4,39) --horizontal--> 0x0852269C (5,39)
+  0x085225E4 (5,37) --horizontal--> 0x0852225C (3,37)
+  0x085225E4 (5,37) --vertical--> 0x08522894 (6,36)
+  0x085225E4 (5,37) --vertical--> 0x0852315C (10,37)
+  0x0852269C (5,39) --horizontal--> 0x0852253C (4,39)
+  0x0852269C (5,39) --vertical--> 0x08522764 (5,40)
+  0x0852269C (5,39) --horizontal--> 0x085229A4 (6,39)
+  0x08522764 (5,40) --vertical--> 0x0852269C (5,39)
+  0x08522764 (5,40) --horizontal--> 0x08522A3C (6,41)
+  0x08522814 (5,42) --horizontal--> 0x0852238C (3,40)
+  0x08522814 (5,42) --vertical--> 0x08522A3C (6,41)
+  0x08522814 (5,42) --horizontal--> 0x08522D64 (7,42)
+  0x08522894 (6,36) --vertical--> 0x085225E4 (5,37)
+  0x0852292C (6,38) --horizontal--> 0x085224B4 (4,38)
+  0x0852292C (6,38) --horizontal--> 0x08522E2C (8,38)
+  0x085229A4 (6,39) --horizontal--> 0x0852269C (5,39)
+  0x08522A3C (6,41) --horizontal--> 0x08522764 (5,40)
+  0x08522A3C (6,41) --vertical--> 0x08522814 (5,42)
+  0x08522B6C (1,38) --horizontal--> 0x08522104 (2,37)
+  0x08522B6C (1,38) --horizontal--> 0x08523424 (2,39)
+  0x08522CDC (7,41) --horizontal--> 0x08522ED4 (8,40)
+  0x08522D64 (7,42) --horizontal--> 0x08522814 (5,42)
+  0x08522E2C (8,38) --horizontal--> 0x0852292C (6,38)
+  0x08522E2C (8,38) --horizontal--> 0x08522F64 (9,38)
+  0x08522E2C (8,38) --horizontal--> 0x08523554 (9,39)
+  0x08522ED4 (8,40) --horizontal--> 0x08522CDC (7,41)
+  0x08522ED4 (8,40) --vertical--> 0x085234BC (8,43)
+  0x08522ED4 (8,40) --horizontal--> 0x08523554 (9,39)
+  0x08522F64 (9,38) --horizontal--> 0x08522E2C (8,38)
+  0x08522FEC (9,41) --horizontal--> 0x0852315C (10,37)
+  0x08523064 (9,44) --horizontal--> 0x0852320C (10,44)
+  0x0852315C (10,37) --horizontal--> 0x085225E4 (5,37)
+  0x0852315C (10,37) --horizontal--> 0x08522FEC (9,41)
+  0x0852315C (10,37) --vertical--> 0x0852320C (10,44)
+  0x0852315C (10,37) --horizontal--> 0x0852328C (11,37)
+  0x0852315C (10,37) --horizontal--> 0x0852330C (11,40)
+  0x0852315C (10,37) --horizontal--> 0x0852338C (11,43)
+  0x0852320C (10,44) --horizontal--> 0x08523064 (9,44)
+  0x0852320C (10,44) --vertical--> 0x0852315C (10,37)
+  0x0852320C (10,44) --horizontal--> 0x085235D4 (11,44)
+  0x0852328C (11,37) --horizontal--> 0x0852315C (10,37)
+  0x0852330C (11,40) --horizontal--> 0x0852315C (10,37)
+  0x0852338C (11,43) --horizontal--> 0x0852315C (10,37)
+  0x08523424 (2,39) --vertical--> 0x085221C4 (2,40)
+  0x08523424 (2,39) --horizontal--> 0x08522B6C (1,38)
+  0x085234BC (8,43) --horizontal--> 0x0852241C (3,43)
+  0x085234BC (8,43) --vertical--> 0x08522ED4 (8,40)
+  0x08523554 (9,39) --horizontal--> 0x08522E2C (8,38)
+  0x08523554 (9,39) --horizontal--> 0x08522ED4 (8,40)
+  0x085235D4 (11,44) --horizontal--> 0x0852320C (10,44)
+Progression check: not evaluated for area-scoped map shuffle; this does not prove beatability.
+---- End true map topology diagnostics ----
+
+---- Fuse randomizer log ----
+Seed: 20261204
+With rush: 118
+Without rush: 115
+Placed Panther at InnerCorridor - Short Sword
+Placed Book2 at Chapel - Top Money
+Placed Skula at InnerCorridor - Cow Room Copper Plate
+Placed Skula at Study - Top Right Hammer
+Placed Slide at Reservoir - Top Left Tasty Meat
+Placed Undine at Study - Slide Lock Book
+Out of available areas, re-using one
+Placed Book3 at InnerCorridor - Far Right Potion
+Out of available areas, re-using one
+Placed Float at InnerCorridor - Cape
+Out of available areas, re-using one
+Placed DoubleJump at Study - Bottom Left Money
+Placed Book1 at FloatingGardens - Center Map
+Placed Rush at InnerCorridor - Above Warp Cestus
+Placed Kicker at EasternReservoir - Right Breakable Osafune
+Placed GiantBat at Reservoir - Waterfall Eversing
+Placed HighJump at Forbidden - Breakable Wall Claimh
+Grahm souls placed
+Placed Backdash at InnerCorridor - Armor of Fire
+Placed Backdash at DanceHall - Breakable Ceiling Sherman Ring
+Placed TimeStop at Study - Backdash Whip Sword
+placed item: 325 at item_50
+placed item: 336 at item_22
+placed item: 335 at item_40
+placed item: 30e at item_19
+placed item: 30d at item_20
+placed item: 424 at item_38
+placed item: 425 at item_61
+placed item: 429 at item_59
+placed item: 416 at item_3e
+placed item: 40e at item_5f
+placed item: 406 at item_41
+placed item: 330 at item_54
+placed item: 310 at item_56
+placed item: 421 at item_23
+placed item: 420 at item_3d
+placed item: 40a at item_1b
+placed item: 418 at item_4f
+placed item: 405 at item_25
+placed item: 410 at item_2a
+placed item: 404 at item_43
+placed item: 308 at item_0d
+placed item: 307 at item_71
+placed item: 42a at item_35
+placed item: 30a at item_00
+placed item: 337 at item_5d
+placed item: 207 at item_60
+placed item: 20a at item_67
+placed item: 214 at item_2d
+placed item: 202 at item_1c
+placed item: 20b at item_45
+placed item: 20c at item_4e
+placed item: 32c at item_3c
+placed item: 323 at item_49
+placed item: 314 at item_6b
+placed item: 31e at item_1e
+placed item: 326 at item_15
+placed item: 213 at item_39
+placed item: 20d at item_72
+placed item: 210 at item_64
+placed item: 206 at item_1a
+placed item: 204 at item_14
+placed item: 201 at item_62
+placed item: 206 at item_66
+placed item: 212 at item_3f
+placed item: 334 at item_6c
+placed item: 31c at item_6f
+placed item: 409 at item_08
+placed item: 21d at item_17
+placed item: 400 at item_09
+placed item: 21f at item_34
+placed item: 219 at item_63
+placed item: 402 at item_0b
+placed item: 403 at item_70
+placed item: 32b at item_12
+placed item: 32a at item_31
+placed item: 313 at item_2f
+placed item: 422 at item_5e
+placed item: 41d at item_4b
+placed item: 41e at item_74
+placed item: 305 at item_48
+placed item: 304 at item_51
+placed item: 303 at item_05
+placed item: 41c at item_2e
+placed item: 41b at item_33
+placed item: 21e at item_4d
+placed item: 427 at item_4a
+placed item: 302 at item_68
+placed item: 20f at item_44
+placed item: 215 at item_57
+placed item: 218 at item_07
+placed item: 205 at item_52
+placed item: 20e at item_26
+placed item: 203 at item_0f
+placed item: 216 at item_3a
+placed item: 205 at item_1d
+placed item: 217 at item_11
+placed item: 211 at item_5b
+placed item: 208 at item_29
+placed item: 209 at item_18
+placed item: 200 at item_5c
+placed item: 106 at item_69
+placed item: 105 at item_37
+placed item: 104 at item_75
+placed item: 103 at item_01
+placed item: 102 at item_55
+placed item: 100 at item_6d
+Monster soul rarity: 30 -> 11 1/38 -> 1/18
+Monster soul rarity: 12 -> 10 1/18 -> 1/16
+Set starting soul: Killer Doll
+Enemy index: 58 set to item 33a
+Enemy index: 34 set to item 321
+Enemy index: 102 set to item 321
+Enemy index: 91 set to item 311
+Enemy index: 69 set to item 219
+Enemy index: 13 set to item 318
+Enemy index: 50 set to item 408
+Enemy index: 77 set to item 30f
+Enemy index: 82 set to item 30b
+Enemy index: 91 set to item 30d
+Enemy index: 48 set to item 335
+Enemy index: 88 set to item 424
+Enemy index: 17 set to item 425
+Enemy index: 67 set to item 429
+Enemy index: 85 set to item 415
+Enemy index: 53 set to item 415
+Enemy index: 73 set to item 416
+Enemy index: 54 set to item 407
+Enemy index: 25 set to item 330
+Enemy index: 41 set to item 21f
+Enemy index: 48 set to item 310
+Enemy index: 83 set to item 421
+Enemy index: 100 set to item 421
+Enemy index: 67 set to item 420
+Enemy index: 98 set to item 40a
+Enemy index: 64 set to item 40a
+Enemy index: 70 set to item 410
+Enemy index: 51 set to item 405
+Enemy index: 70 set to item 412
+Enemy index: 83 set to item 404
+Enemy index: 99 set to item 337
+Enemy index: 7 set to item 32e
+Enemy index: 80 set to item 309
+Enemy index: 72 set to item 21d
+Enemy index: 52 set to item 307
+Enemy index: 80 set to item 30a
+Enemy index: 88 set to item 202
+Enemy index: 104 set to item 207
+Enemy index: 62 set to item 214
+Enemy index: 75 set to item 20b
+Enemy index: 103 set to item 20a
+Enemy index: 82 set to item 20c
+Enemy index: 32 set to item 322
+Enemy index: 26 set to item 32d
+Enemy index: 95 set to item 32d
+Enemy index: 63 set to item 333
+Enemy index: 92 set to item 326
+Enemy index: 73 set to item 32c
+Enemy index: 103 set to item 213
+Enemy index: 42 set to item 213
+Enemy index: 29 set to item 21e
+Enemy index: 8 set to item 204
+Enemy index: 32 set to item 201
+Enemy index: 105 set to item 206
+Enemy index: 47 set to item 20d
+Enemy index: 22 set to item 210
+Enemy index: 66 set to item 210
+Enemy index: 97 set to item 210
+Enemy index: 60 set to item 212
+Enemy index: 16 set to item 206
+Enemy index: 71 set to item 334
+Enemy index: 21 set to item 31c
+Enemy index: 74 set to item 411
+Enemy index: 37 set to item 409
+Enemy index: 30 set to item 400
+Enemy index: 25 set to item 401
+Enemy index: 27 set to item 403
+Enemy index: 102 set to item 402
+Enemy index: 84 set to item 300
+Enemy index: 46 set to item 305
+Enemy index: 51 set to item 305
+Enemy index: 49 set to item 302
+Enemy index: 60 set to item 41f
+Enemy index: 24 set to item 42b
+Enemy index: 18 set to item 41d
+Enemy index: 18 set to item 328
+Enemy index: 43 set to item 41e
+Enemy index: 22 set to item 304
+Enemy index: 42 set to item 419
+Enemy index: 12 set to item 41c
+Enemy index: 17 set to item 32b
+Enemy index: 40 set to item 312
+Enemy index: 41 set to item 20f
+Enemy index: 28 set to item 217
+Enemy index: 4 set to item 209
+Enemy index: 36 set to item 209
+Enemy index: 43 set to item 215
+Enemy index: 20 set to item 208
+Enemy index: 23 set to item 205
+Enemy index: 50 set to item 20e
+Enemy index: 95 set to item 211
+Enemy index: 12 set to item 218
+Enemy index: 36 set to item 203
+Enemy index: 1 set to item 205
+Enemy index: 21 set to item 216
+Enemy index: 1 set to item 200

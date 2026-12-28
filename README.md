@@ -10,6 +10,11 @@ and every other preset of both tools are one click away; picking one switches th
 Every IronSoul, CopperSoul and DiamondSoul preset sets the same palette (since 2026-11-08); Fuse's own presets switch
 it off unless you chose it yourself.
 
+**True Map Beginner** uses Fuse's Beginner settings, a seed-randomized starting weapon from the Top tier, and a
+reciprocal horizontal room shuffle scoped within each area. Cross-area and vertical transitions stay fixed. It also
+bypasses normal combat-hit handling, preventing hit damage, hit-applied status effects and knockback; scripted damage
+may still occur. Its progression is not proven beatable by the current checker.
+
 An optional **Palette** setting recolors the result with **Symphony of the Colors**, a palette mod: v1.0 by
 **JonataGuitar**, or the default, **Symphony of the Colors (Masked Dedede’s version)** by **Masked Dedede**, based on
 v1.0 by JonataGuitar (colors only; see [docs/PALETTES.md](docs/PALETTES.md)).

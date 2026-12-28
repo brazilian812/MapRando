@@ -35,6 +35,14 @@ import { QOL_FLAG_ORDER, isSomaStats, normalizeQolSettings } from './qol/setting
 import { crc32Hex, identifyRom, type RomIdentity } from './rom';
 import { encodeShareUrl } from './share';
 import { APP_NAME, DS_LINK_VERSION, QOL_ORIGINAL } from './version';
+import {
+  applyTrueMapWrites,
+  buildTrueMapPreview,
+  checkTrueMapBeatability,
+  trueMapRandomize,
+  type TrueMapBeatabilityReport,
+} from '../engines/fuse/trueMap';
+import { applyNoDamagePatch, NoDamagePatchError } from './noDamage';
 
 export interface CombinedEngines {
   fuse: FuseEngine;
@@ -87,7 +95,9 @@ export type CombinedErrorCode =
   /** A palette mod on a ROM that is not the clean USA ROM the mod's patch is made for. */
   | 'PALETTE_NEEDS_CLEAN_ROM'
   /** An unknown palette id, or no palette provider passed in `engines.palette`. */
-  | 'PALETTE_UNAVAILABLE';
+  | 'PALETTE_UNAVAILABLE'
+  /** The normal-hit protection patch did not find the expected USA DamagePlayer routine. */
+  | 'NO_DAMAGE_PATCH_MISMATCH';
 
 export class CombinedPipelineError extends Error {
   readonly code: CombinedErrorCode;
@@ -117,6 +127,15 @@ export function expectedOutputName(s: CombinedSettings, opts: { diamondTest?: bo
   if (!diamondChangesRom(s.diamond, { allowTest })) return base;
   // the boss gym (practice) makes a test build in production too
   return diamondFileName(base, diamondIsTestBuild(s.diamond, { implementedOnly: true, allowTest }));
+}
+
+/** Adds the generation time to the browser/CLI output without changing the pipeline's deterministic base name. */
+export function timestampCombinedResult(result: CombinedResult, generatedAt = new Date()): CombinedResult {
+  const iso = generatedAt.toISOString();
+  const timestamp = `${iso.slice(0, 10).replace(/-/g, '')}_${iso.slice(11, 19).replace(/:/g, '')}`;
+  const filename = result.filename.replace(/\.gba$/i, `_${timestamp}.gba`);
+  const spoiler = result.spoiler.replace(/^(Output file: )(\S+)(.*)$/m, `$1${filename}$3`);
+  return { ...result, filename, spoiler };
 }
 
 /** With DiamondSoul: "_(ds)" before the extension, and "-DSTEST" after it for a test build (docs/DIAMONDSOUL.md). */
@@ -188,7 +207,47 @@ export async function generateCombined(
 
   const identity = opts.identity && opts.identity.size === rom.length ? opts.identity : identifyRom(rom);
   const warnings: string[] = [...identity.warnings];
-  const fuseReq = (input: Bytes) => engines.fuse.generate({ rom: input, settings: settings.fuse, patches });
+  let mapPreview: CombinedResult['mapPreview'];
+  let trueMapPairCount = 0;
+  let trueMapShuffledPairCount = 0;
+  let trueMapBeatability: TrueMapBeatabilityReport | null = null;
+  let trueMapSource: Bytes | null = null;
+  let trueMapWrites: ReturnType<typeof trueMapRandomize>['writes'] = [];
+  const fuseReq = async (input: Bytes) => {
+    const mode = settings.trueMapMode ?? (settings.trueMap ? 'reciprocal' : 'off');
+    if (mode === 'area-cluster') {
+      const mapped = trueMapRandomize(input, settings.fuse.seed, false, 'area');
+      trueMapSource = input;
+      trueMapPairCount = mapped.pairCount;
+      trueMapShuffledPairCount = mapped.shuffledPairCount;
+      trueMapWrites = mapped.writes;
+      warnings.push('Area-specific room shuffle is not yet checked for progression beatability; test for possible softlocks.');
+      if (mapped.shuffledPairCount === 0) {
+        warnings.push('Area-specific room shuffle found no eligible reciprocal transitions to shuffle.');
+      }
+      const options = { ...settings.fuse.options, area: 'Vanilla' };
+      return engines.fuse.generate({
+        rom: mapped.rom,
+        settings: { seed: settings.fuse.seed, options },
+        patches,
+      });
+    }
+    if (mode !== 'reciprocal') return engines.fuse.generate({ rom: input, settings: settings.fuse, patches });
+    const mapped = trueMapRandomize(input, settings.fuse.seed);
+    trueMapSource = input;
+    trueMapPairCount = mapped.pairCount;
+    trueMapShuffledPairCount = mapped.shuffledPairCount;
+    trueMapWrites = mapped.writes;
+    if (mapped.shuffledPairCount === 0) {
+      warnings.push(`True map rando found ${mapped.pairCount} reciprocal transition pairs, but could not shuffle them.`);
+    }
+    const options = { ...settings.fuse.options, area: 'Vanilla' };
+    return engines.fuse.generate({
+      rom: mapped.rom,
+      settings: { seed: settings.fuse.seed, options },
+      patches,
+    });
+  };
 
   // The mod's patch is made for the clean USA ROM: check before any work, then apply it to the clean ROM.
   // `skip`: what the merge leaves alone, the IPS footprint and (set at the merge) the sprite sheets it cannot take whole.
@@ -239,6 +298,9 @@ export async function generateCombined(
       mergeColorWords(out, rom, palette.patched, palette.words, palette.skip);
     }
     if (qol) out = await engines.qol.patch(out, qol, rom);
+  }
+  if (trueMapWrites.length > 0) {
+    out = applyTrueMapWrites(out, trueMapWrites);
   }
   // Fuse's own checksum warning repeats identifyRom's verdict (Fuse first) or is expected (QoL first).
   warnings.push(...fuseRes.warnings.filter((w) => !w.startsWith(FUSE_CHECKSUM_WARNING_PREFIX)));
@@ -291,7 +353,44 @@ export async function generateCombined(
       warnings.push('The DiamondSoul layer was requested but is not available in this build; it was skipped.');
     }
   }
+  if (settings.noDamage) {
+    try {
+      out = applyNoDamagePatch(out);
+    } catch (e) {
+      if (e instanceof NoDamagePatchError) {
+        throw new CombinedPipelineError('NO_DAMAGE_PATCH_MISMATCH', e.message);
+      }
+      throw e;
+    }
+  }
   const diamondApplied = diamond !== null && diamond.writes.length > 0;
+  const mapMode = settings.trueMapMode ?? (settings.trueMap ? 'reciprocal' : 'off');
+  if (mapMode !== 'off') {
+    mapPreview = buildTrueMapPreview(out);
+    if (mapMode === 'reciprocal') {
+      const model = engines.fuse.logicModel?.();
+      if (model && trueMapSource) {
+        trueMapBeatability = checkTrueMapBeatability(trueMapSource, out, model, {
+          ...settings.fuse,
+          options: { ...settings.fuse.options, area: 'Vanilla' },
+        });
+        if (trueMapBeatability.verdict === 'blocked') {
+          warnings.push(`True map logic check found no path to the final area. ${trueMapBeatability.explanation}`);
+        } else if (trueMapBeatability.verdict === 'unknown') {
+          warnings.push(`True map logic check was inconclusive: ${trueMapBeatability.explanation}`);
+        }
+      } else {
+        trueMapBeatability = {
+          verdict: 'unknown',
+          reachedFinalArea: false,
+          collectedProgression: [],
+          unavailableProgression: [],
+          explanation: 'No Fuse logic model was available; progression beatability was not checked.',
+        };
+        warnings.push('True map logic check was inconclusive: this Fuse engine does not expose its progression graph.');
+      }
+    }
+  }
 
   for (const c of analyzeCompatibility(settings)) if (c.severity === 'warning') warnings.push(`Compatibility: ${c.message}`);
 
@@ -304,6 +403,8 @@ export async function generateCombined(
     settings,
     engines,
     identity,
+    trueMapPairCount,
+    trueMapShuffledPairCount,
     filename,
     originalsName,
     warnings,
@@ -315,14 +416,57 @@ export async function generateCombined(
     baseUrl: opts.baseUrl ?? '',
     presetId: opts.presetId ?? null,
   });
-  const spoiler = [...header, '', '---- Fuse randomizer log ----', ...fuseRes.spoiler].join('\n') + '\n';
-  return { rom: out, filename, spoiler, warnings };
+  const mapDiagnostics = mapPreview
+    ? formatTrueMapDiagnostics(mapPreview, trueMapPairCount, trueMapShuffledPairCount, trueMapBeatability)
+    : [];
+  const spoiler = [...header, ...mapDiagnostics, '', '---- Fuse randomizer log ----', ...fuseRes.spoiler].join('\n') + '\n';
+  return { rom: out, filename, spoiler, warnings, ...(mapPreview ? { mapPreview } : {}) };
+}
+
+function formatTrueMapDiagnostics(
+  preview: NonNullable<CombinedResult['mapPreview']>,
+  pairCount: number,
+  shuffledPairCount: number,
+  beatability: TrueMapBeatabilityReport | null,
+): string[] {
+  const rooms = new Map(preview.rooms.map((room) => [room.address, room]));
+  const address = (value: number) => `0x${value.toString(16).toUpperCase().padStart(8, '0')}`;
+  const sortedRooms = [...preview.rooms].sort((a, b) => a.address - b.address);
+  const sortedEdges = [...preview.edges].sort((a, b) =>
+    a.from - b.from || a.to - b.to || a.orientation.localeCompare(b.orientation),
+  );
+  return [
+    '',
+    '---- True map topology diagnostics ----',
+    `Reciprocal pairs found: ${pairCount}; shuffled: ${shuffledPairCount}`,
+    `Rooms: ${sortedRooms.length}; directed doors: ${sortedEdges.length}; rooms reachable from either start: ${preview.reachable.length}`,
+    'Room map positions (GBA room address: map x,y):',
+    ...sortedRooms.map((room) => `  ${address(room.address)}: ${room.x},${room.y}`),
+    'Directed doors (room --orientation--> destination):',
+    ...sortedEdges.map((edge) => {
+      const source = rooms.get(edge.from);
+      const destination = rooms.get(edge.to);
+      return `  ${address(edge.from)} (${source?.x ?? '?'},${source?.y ?? '?'}) --${edge.orientation}--> ${address(edge.to)} (${destination?.x ?? '?'},${destination?.y ?? '?'})`;
+    }),
+    ...(beatability ? [
+      `Progression check: ${beatability.verdict}`,
+      beatability.explanation,
+      `Progression items collected by the check: ${beatability.collectedProgression.length}`,
+      ...(beatability.unavailableProgression.length
+        ? ['Progression placements not reached:', ...beatability.unavailableProgression.map((item) => `  ${item}`)]
+        : []),
+      'The check projects room doors onto Fuse logic nodes; it does not simulate platform geometry or prove in-room traversal.',
+    ] : ['Progression check: not evaluated for area-scoped map shuffle; this does not prove beatability.']),
+    '---- End true map topology diagnostics ----',
+  ];
 }
 
 interface HeaderInput {
   settings: CombinedSettings;
   engines: CombinedEngines;
   identity: RomIdentity;
+  trueMapPairCount: number;
+  trueMapShuffledPairCount: number;
   filename: string;
   /** The name the original tools give the same ROM (differs from `filename` only with QoL first). */
   originalsName: string;
@@ -391,6 +535,14 @@ function spoilerHeader(h: HeaderInput): string[] {
     `Preset: ${describeCombinedPreset(s, h.presetId).label}`,
     `Seed: ${s.fuse.seed}`,
     `Fuse settings: ${fuseSummary(s.fuse.options)}`,
+    (s.trueMapMode ?? (s.trueMap ? 'reciprocal' : 'off')) === 'area-cluster'
+      ? `Map rando: Within-area reciprocal room shuffle (${h.trueMapShuffledPairCount} transition pairs shuffled; cross-area and vertical transitions kept)`
+      : s.trueMapMode === 'reciprocal' || s.trueMap
+        ? `True map rando: on (${h.trueMapPairCount} reciprocal transition pairs; spoiler preview: ${s.trueMapWholeMap ? 'whole map' : 'reachable rooms'})`
+        : 'True map rando: off',
+    ...(s.noDamage
+      ? ['Normal-hit protection: enabled (DamagePlayer hit handling is bypassed; scripted damage may remain)']
+      : []),
     `QoL settings: ${s.qol ? qolSummary(s.qol) : 'off'}`,
     ...(s.diamond?.enabled ? [`DiamondSoul settings: ${diamondSummary(s.diamond)}`] : []),
     ...(h.diamondApplied ? h.diamond!.spoiler : []),

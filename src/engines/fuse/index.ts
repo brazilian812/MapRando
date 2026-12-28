@@ -2,7 +2,7 @@
 // Environment-agnostic core used by the Node tests and by the Web Worker (fuse.worker.ts).
 // How it works, the injected accessor line and every minified name it uses: docs/FUSE-ENGINE.md.
 
-import { FUSE_CHECKSUM_WARNING_PREFIX, type Bytes, type FuseEngine, type FuseGenerateRequest, type FuseGenerateResult, type FuseSettings, type NamedFile } from '../types';
+import { FUSE_CHECKSUM_WARNING_PREFIX, type Bytes, type FuseEngine, type FuseGenerateRequest, type FuseGenerateResult, type FuseLogicModel, type FuseSettings, type NamedFile } from '../types';
 import {
   prepareFuseBundle,
   defaultSha256,
@@ -95,6 +95,8 @@ export interface FuseRunTimings {
 }
 
 export interface FuseCoreEngine extends FuseEngine {
+  /** Logic graph and item-location metadata read from the pinned Fuse bundle. */
+  logicModel(): FuseLogicModel;
   /** Options and presets read from the bundle itself (for cross-checking our own tables). */
   describe(): FuseBundleDescription;
   /** Timings of the last generate() call (for docs/FUSE-ENGINE.md performance notes). */
@@ -148,6 +150,9 @@ export async function createFuseEngine(opts: CreateFuseEngineOptions): Promise<F
     },
     describe(): FuseBundleDescription {
       return describeBundle(base.S);
+    },
+    logicModel() {
+      return base.S.logicModel();
     },
     async generate(req: FuseGenerateRequest): Promise<FuseGenerateResult> {
       const seed = validateRequest(req);

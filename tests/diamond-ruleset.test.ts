@@ -293,19 +293,19 @@ describe('the DiamondSoul ruleset: share link, spoiler header, compatibility not
       palette: 'symphony',
       diamond: setDiamondParam(setDiamondParam(setDiamondModEnabled(s.diamond, 'armorPerKill', false), 'weaponPerKill', 'order', 'byKill'), 'deathPhase2Sickles', 'rate', '64'),
     };
-    const link = encodeShareQuery(then).replace(/&dv=10$/, '&dv=7');
+    const link = encodeShareQuery(then).replace(/&dv=12$/, '&dv=7');
     expect(link).toMatch(/&q=1&order=qf&ds=1&dso=[01][\w-]+&pal=soc&dv=7$/);
     for (const allowDiamondTest of [false, true]) {
       const r = parseShareUrl(link, { allowDiamondTest });
-      expect(r.warnings).toEqual([expect.stringContaining('different version of this tool (dv=7, this is dv=10)')]);
+      expect(r.warnings).toEqual([expect.stringContaining('different version of this tool (dv=7, this is dv=12)')]);
       expect(normalizeDiamondSettings(r.settings.diamond).mods.weaponPerKill.params.order).toBe('byKill');
       expect(activeDiamondMods(r.settings.diamond)).toEqual(RULESET_MODS.filter((id) => id !== 'armorPerKill'));
       // not the ruleset any more (the armor is on in it, the weapon by boss): custom settings, not "DiamondSoul"
       expect(matchCombinedPreset(r.settings)).toBeNull();
       expect(matchDiamondPreset(r.settings.diamond)).toBeNull();
       expect(describeCombinedPreset(r.settings).label).toBe('Custom settings');
-      // written again by this version: the same settings, now dv=10
-      expect(encodeShareQuery(r.settings)).toBe(link.replace('&dv=7', '&dv=10'));
+      // written again by this version: the same settings, now dv=12
+      expect(encodeShareQuery(r.settings)).toBe(link.replace('&dv=7', '&dv=12'));
     }
   });
 
@@ -313,9 +313,9 @@ describe('the DiamondSoul ruleset: share link, spoiler header, compatibility not
     // a link carries every parameter of a mod that is on, so the old rate is explicit in it
     const s = ruleset();
     const then: CombinedSettings = { ...s, diamond: setDiamondParam(s.diamond, 'deathPhase2Sickles', 'rate', '64') };
-    const link = encodeShareQuery(then).replace(/&dv=10$/, '&dv=8');
+    const link = encodeShareQuery(then).replace(/&dv=12$/, '&dv=8');
     const r = parseShareUrl(link);
-    expect(r.warnings).toEqual([expect.stringContaining('different version of this tool (dv=8, this is dv=10)')]);
+    expect(r.warnings).toEqual([expect.stringContaining('different version of this tool (dv=8, this is dv=12)')]);
     expect(normalizeDiamondSettings(r.settings.diamond).mods.deathPhase2Sickles.params.rate).toBe('64');
     expect(matchDiamondPreset(r.settings.diamond)).toBeNull();
     expect(describeCombinedPreset(r.settings).label).toBe('Custom settings');

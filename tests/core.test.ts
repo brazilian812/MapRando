@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import type { CombinedSettings, QolSettings } from '../src/engines/types';
+import type { CombinedSettings, FuseEngine, QolSettings } from '../src/engines/types';
 import {
   FUSE_OPTIONS,
   FUSE_VIEWS,
@@ -51,6 +51,9 @@ import {
   QOL_QUERY_KEYS,
   DS_QUERY_KEYS,
   DS_LINK_VERSION,
+  generateCombined,
+  CombinedPipelineError,
+  timestampCombinedResult,
 } from '../src/core';
 
 const require = createRequire(import.meta.url);
@@ -62,6 +65,24 @@ const ROM_PATH = process.env.AOS_ROM;
 const HAVE_ROM = !!ROM_PATH && fs.existsSync(ROM_PATH);
 
 const ids = (kind: keyof typeof QOL_ENUMS, names: string[]) => names.map((n) => QOL_ENUMS[kind].find((e) => e.name === n)!.id).sort((a, b) => a - b);
+
+describe('timestamped output names', () => {
+  it('timestamps the ROM and spoiler output names in UTC while preserving the original-tool name', () => {
+    const result = {
+      rom: new Uint8Array([1]),
+      filename: 'aosrand_77_(csqol).gba',
+      spoiler: 'Output file: aosrand_77_(csqol).gba (with the QoL patch first the original tools name it aosrand_77.gba; "_(csqol)" shows the QoL patch is in it)\n',
+      warnings: [],
+    };
+    const timestamped = timestampCombinedResult(result, new Date('2026-03-04T05:06:07.999Z'));
+
+    expect(timestamped.filename).toBe('aosrand_77_(csqol)_20260304_050607.gba');
+    expect(timestamped.spoiler).toBe(
+      'Output file: aosrand_77_(csqol)_20260304_050607.gba (with the QoL patch first the original tools name it aosrand_77.gba; "_(csqol)" shows the QoL patch is in it)\n',
+    );
+    expect(result.filename).toBe('aosrand_77_(csqol).gba');
+  });
+});
 
 /** Deterministic xorshift32. */
 function rng(seed: number) {
@@ -225,10 +246,10 @@ describe('QoL schema vs docs/re/qol-options.json', () => {
 
 // ---------------------------------------------------------------------------------------------------------
 describe('combined presets', () => {
-  it('lists the three rulesets and the DiamondSoul ruleset first, then all 30 Fuse presets with QoL off', () => {
+  it('lists the three rulesets, the DiamondSoul ruleset, the True Map preset and all 30 Fuse presets', () => {
     expect(DEFAULT_PRESET_ID).toBe('DiamondSoul'); // the public site's default (2026-10-23)
     expect(DEFAULT_PATCH_ORDER).toBe('qol-then-fuse'); // the user's choice of 2026-10-20
-    expect(COMBINED_PRESETS).toHaveLength(35);
+    expect(COMBINED_PRESETS).toHaveLength(36);
     expect(COMBINED_PRESETS.slice(0, 5).map((p) => [p.id, p.label, p.fusePreset, p.qolPreset])).toEqual([
       ['CopperSoul2026', 'CopperSoul 2026', 'CopperSoul2026', 'CopperSoul'],
       ['CopperSoul2024', 'CopperSoul 2024', 'CopperSoul2024', 'CopperSoul'],
@@ -238,7 +259,19 @@ describe('combined presets', () => {
     ]);
     // identical presets name each other (tests/core-presets.test.ts)
     const twin: Record<string, string> = { SGLive2021: 'Tournament2022', Tournament2022: 'SGLive2021' };
-    expect(COMBINED_PRESETS.slice(5).map((p) => p.label)).toEqual(FUSE_PRESETS.map((p) => `Fuse: ${p.name}${twin[p.name] ? ` (same as ${twin[p.name]})` : ''}`));
+    const trueMap = COMBINED_PRESETS[5]!;
+    expect(trueMap).toMatchObject({
+      id: 'TrueMapBeginner',
+      label: 'True Map Beginner',
+      fusePreset: 'Beginner',
+      fuseOverrides: { startweap: 'RandTop' },
+      trueMapMode: 'area-cluster',
+      qolPreset: null,
+      noDamage: true,
+    });
+    expect(COMBINED_PRESETS.filter((p) => p.id.startsWith('fuse:')).map((p) => p.label)).toEqual(
+      FUSE_PRESETS.map((p) => `Fuse: ${p.name}${twin[p.name] ? ` (same as ${twin[p.name]})` : ''}`),
+    );
     for (const p of COMBINED_PRESETS) {
       expect(p.order).toBe(DEFAULT_PATCH_ORDER);
       expect(p.description.length).toBeGreaterThan(15);
@@ -267,6 +300,18 @@ describe('combined presets', () => {
     const custom = applyCombinedPreset('CopperSoul2026');
     custom.qol!.enableSoftcore = true;
     expect(matchCombinedPreset(custom)).toBeNull();
+  });
+
+  it('True Map Beginner combines Beginner settings, RandTop and area-scoped room mode', () => {
+    const preset = applyCombinedPreset('TrueMapBeginner');
+    const beginner = FUSE_PRESETS.find((p) => p.name === 'Beginner')!;
+    expect(preset.fuse.options).toEqual({ ...beginner.options, startweap: 'RandTop' });
+    expect(preset.trueMapMode).toBe('area-cluster');
+    expect(preset.qol).toBeNull();
+    expect(preset.noDamage).toBe(true);
+    expect(matchCombinedPreset(preset)?.id).toBe('TrueMapBeginner');
+    expect(matchCombinedPreset({ ...preset, trueMapMode: 'off' })).toBeNull();
+    expect(matchCombinedPreset({ ...preset, noDamage: false })).toBeNull();
   });
 });
 
@@ -427,6 +472,133 @@ describe('combined share links', () => {
     expect(FUSE_QUERY_KEYS).toHaveLength(43);
   });
 
+  describe('reciprocal map mode pipeline', () => {
+    it('disables Fuse map shuffling and reports our reciprocal pair count', async () => {
+      let area: string | undefined;
+      const fuse: FuseEngine = {
+        version: FUSE_VERSION,
+        bundleSha256: '0'.repeat(64),
+        checksum: () => 0,
+        async generate(req) {
+          area = req.settings.options.area;
+          return {
+            rom: req.rom.slice(),
+            filename: `aosrand_${req.settings.seed}.gba`,
+            spoiler: ['Number of door pairs: 257'],
+            warnings: [],
+          };
+        },
+      };
+      const settings = defaultCombinedSettings();
+      settings.qol = null;
+      settings.diamond = null;
+      settings.palette = 'vanilla';
+      settings.trueMap = true;
+      settings.trueMapMode = 'reciprocal';
+
+      const result = await generateCombined(new Uint8Array(64), settings, { fuse, qol: { patch: (rom) => rom } });
+
+      expect(area).toBe('Vanilla');
+      expect(result.spoiler).toContain('True map rando: on (0 reciprocal transition pairs; spoiler preview: reachable rooms)');
+      expect(result.spoiler).toContain('---- True map topology diagnostics ----');
+      expect(result.spoiler).toContain('Reciprocal pairs found: 0; shuffled: 0');
+      expect(result.spoiler).toContain('Progression check: unknown');
+      expect(result.spoiler).toContain('No Fuse logic model was available; progression beatability was not checked.');
+      expect(result.warnings).toContain('True map logic check was inconclusive: this Fuse engine does not expose its progression graph.');
+      expect(result.warnings).toContain('True map rando found 0 reciprocal transition pairs, but could not shuffle them.');
+      expect(result.mapPreview).toBeDefined();
+    });
+
+    describe('area-cluster map mode pipeline', () => {
+      it('uses custom area-scoped room writes while keeping Fuse area placement vanilla', async () => {
+        let area: string | undefined;
+        const fuse: FuseEngine = {
+          version: FUSE_VERSION,
+          bundleSha256: '0'.repeat(64),
+          checksum: () => 0,
+          async generate(req) {
+            area = req.settings.options.area;
+            return {
+              rom: req.rom.slice(),
+              filename: `aosrand_${req.settings.seed}.gba`,
+              spoiler: [],
+              warnings: [],
+            };
+          },
+        };
+        const settings = defaultCombinedSettings();
+        settings.qol = null;
+        settings.diamond = null;
+        settings.palette = 'vanilla';
+        settings.fuse.options.area = 'Vanilla';
+        settings.trueMapMode = 'area-cluster';
+        settings.trueMap = false;
+
+        const result = await generateCombined(new Uint8Array(64), settings, { fuse, qol: { patch: (rom) => rom } });
+
+        expect(area).toBe('Vanilla');
+        expect(result.spoiler).toContain('Map rando: Within-area reciprocal room shuffle (0 transition pairs shuffled; cross-area and vertical transitions kept)');
+        expect(result.warnings).toContain('Area-specific room shuffle is not yet checked for progression beatability; test for possible softlocks.');
+        expect(result.warnings).toContain('Area-specific room shuffle found no eligible reciprocal transitions to shuffle.');
+        expect(result.spoiler).toContain('True map topology diagnostics');
+        expect(result.spoiler).toContain('Progression check: not evaluated for area-scoped map shuffle; this does not prove beatability.');
+        expect(result.mapPreview).toBeDefined();
+      });
+
+      describe('normal-hit protection pipeline', () => {
+        it('applies the verified damage bypass only when the preset enables it', async () => {
+          const rom = new Uint8Array(0x21664);
+          rom.set([0xf0, 0xb5, 0x4f, 0x46, 0x46, 0x46, 0xc0, 0xb4, 0x07, 0x1c, 0x00, 0x20, 0x81, 0x46, 0x1d, 0x49], 0x21654);
+          const fuse: FuseEngine = {
+            version: FUSE_VERSION,
+            bundleSha256: '0'.repeat(64),
+            checksum: () => 0,
+            async generate(req) {
+              return {
+                rom: req.rom.slice(),
+                filename: `aosrand_${req.settings.seed}.gba`,
+                spoiler: [],
+                warnings: [],
+              };
+            },
+          };
+          const settings = applyCombinedPreset('TrueMapBeginner');
+
+          const result = await generateCombined(rom, settings, { fuse, qol: { patch: (input) => input } });
+
+          expect([...result.rom.slice(0x21654, 0x21656)]).toEqual([0x70, 0x47]);
+          expect([...rom.slice(0x21654, 0x21656)]).toEqual([0xf0, 0xb5]);
+          expect(result.spoiler).toContain(
+            'Normal-hit protection: enabled (DamagePlayer hit handling is bypassed; scripted damage may remain)',
+          );
+        });
+
+        it('fails explicitly when the expected game routine is not present', async () => {
+          const settings = applyCombinedPreset('TrueMapBeginner');
+          const fuse: FuseEngine = {
+            version: FUSE_VERSION,
+            bundleSha256: '0'.repeat(64),
+            checksum: () => 0,
+            async generate(req) {
+              return {
+                rom: req.rom.slice(),
+                filename: `aosrand_${req.settings.seed}.gba`,
+                spoiler: [],
+                warnings: [],
+              };
+            },
+          };
+
+          await expect(generateCombined(new Uint8Array(0x21664), settings, { fuse, qol: { patch: (input) => input } }))
+            .rejects.toMatchObject({
+              name: 'CombinedPipelineError',
+              code: 'NO_DAMAGE_PATCH_MISMATCH',
+            } satisfies Partial<CombinedPipelineError>);
+        });
+      });
+    });
+  });
+
   it('our link = exact Fuse query + exact QoL query + our parameters', () => {
     const s = applyCombinedPreset('CopperSoul2026');
     s.fuse.seed = 123456;
@@ -457,6 +629,32 @@ describe('combined share links', () => {
     }
     const bad = parseShareUrl(q.replace('&order=qf', '&order=xy'));
     expect([bad.settings.order, bad.warnings]).toEqual(['qol-then-fuse', expect.arrayContaining(['Unknown order=xy; using the QoL patch first.'])]);
+  });
+
+  it('round-trips reciprocal and area-cluster map modes', () => {
+    const reciprocal = applyCombinedPreset('fuse:Normal');
+    reciprocal.trueMapMode = 'reciprocal';
+    reciprocal.trueMap = true;
+    reciprocal.trueMapWholeMap = true;
+    expect(encodeShareQuery(reciprocal)).toContain('&tm=1');
+    expect(encodeShareQuery(reciprocal)).toContain('&tmw=1');
+    expect(parseShareUrl(encodeShareQuery(reciprocal)).settings.trueMapMode).toBe('reciprocal');
+
+    const clusters = applyCombinedPreset('fuse:Normal');
+    clusters.trueMapMode = 'area-cluster';
+    clusters.trueMap = false;
+    expect(encodeShareQuery(clusters)).toContain('&tm=2');
+    expect(parseShareUrl(encodeShareQuery(clusters)).settings.trueMapMode).toBe('area-cluster');
+  });
+
+  it('warns when an older area-scoped map link now means a different shuffle', () => {
+    const settings = applyCombinedPreset('TrueMapBeginner');
+    const link = encodeShareQuery(settings);
+    expect(link).toContain('&tm=2');
+    expect(parseShareUrl(link.replace('&dv=12', '&dv=11')).warnings).toContain(
+      'The link was made by a different version of this tool (dv=11, this is dv=12); the ROM may differ.',
+    );
+    expect(parseShareUrl(link.replace('&dv=12', '&dv=11').replace('&tm=2', '')).warnings).toEqual([]);
   });
 
   it('round-trips every combined preset and 300 random settings', () => {

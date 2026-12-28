@@ -75,7 +75,7 @@ export { crc32, fuseChecksum, identifyRom, hex32, crc32Hex, CLEAN_USA_CRC32, CLE
 export type { RomIdentity } from './rom';
 
 // ---- pipeline and compatibility ----
-export { generateCombined, expectedOutputName, CombinedPipelineError } from './pipeline';
+export { generateCombined, expectedOutputName, timestampCombinedResult, CombinedPipelineError } from './pipeline';
 export type { CombinedEngines, GenerateCombinedOptions, CombinedErrorCode } from './pipeline';
 export { analyzeCompatibility } from './compat';
 export type { CompatWarning, CompatFix, CompatSeverity } from './compat';

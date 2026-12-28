@@ -60,7 +60,7 @@ function PresetPicker({
       <div className="field-label">
         <label htmlFor="preset">Preset</label>
         <HelpTip id="preset-help" label="Preset">
-          A preset sets every randomizer option, the QoL patch and the patch order at once. The seed is kept, and so is Mute BGM. Changing
+          A preset sets every randomizer option, map mode, the QoL patch and the patch order at once. The seed is kept, and so is Mute BGM. Changing
           any option afterwards turns the selection into “Custom settings”.
         </HelpTip>
       </div>

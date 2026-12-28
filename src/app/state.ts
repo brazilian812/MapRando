@@ -46,6 +46,7 @@ export const DIAMOND_TEST_UI: boolean = import.meta.env?.DEV === true;
 
 export type PatchFormat = 'ips' | 'relink';
 export type PatchSlot = 'before' | 'after' | 'relink';
+export type TrueMapMode = 'off' | 'reciprocal' | 'area-cluster';
 
 /** Present while the page is locked by the link it was opened with (Fuse locks on any `seed=`). */
 export interface LockInfo {
@@ -62,6 +63,14 @@ export interface Notice {
 
 export interface AppState {
   fuse: FuseSettings;
+  /** Custom two-way/consistent room transition randomizer. */
+  trueMap: boolean;
+  /** Map randomizer mode separate from Fuse's existing Map dropdown. */
+  trueMapMode: TrueMapMode;
+  /** Spoiler preview scope. */
+  trueMapWholeMap: boolean;
+  /** Preset-only normal-hit damage protection. */
+  noDamage: boolean;
   qolEnabled: boolean;
   /** QoL settings; kept while the patch is switched off so switching it back on restores them. */
   qol: QolSettings;
@@ -103,6 +112,9 @@ export type Action =
   | { type: 'applyPreset'; id: string }
   | { type: 'setSeed'; seed: number }
   | { type: 'setFuseOption'; key: string; value: string }
+  | { type: 'setTrueMap'; enabled: boolean }
+  | { type: 'setTrueMapMode'; mode: TrueMapMode }
+  | { type: 'setTrueMapWholeMap'; enabled: boolean }
   | { type: 'setQolEnabled'; enabled: boolean }
   | { type: 'setQolFlag'; key: QolBoolKey; value: boolean }
   | { type: 'setQolTri'; key: 'minaHeal' | 'hammerShop'; value: 0 | 1 | 2 }
@@ -165,6 +177,10 @@ export function initialState(search = '', storedMuteBGM = false, startSeed = 0):
   const d = defaultCombinedSettings();
   let s: AppState = {
     fuse: { ...d.fuse, seed: startSeed },
+    trueMap: d.trueMap === true,
+    trueMapMode: d.trueMapMode ?? (d.trueMap === true ? 'reciprocal' : 'off'),
+    trueMapWholeMap: d.trueMapWholeMap === true,
+    noDamage: d.noDamage === true,
     qolEnabled: d.qol !== null,
     qol: { ...(d.qol ?? defaultQolSettings()), muteBGM: storedMuteBGM },
     order: d.order,
@@ -203,6 +219,10 @@ export function patchFileCount(s: AppState): number {
 export function toCombined(s: AppState): CombinedSettings {
   return {
     fuse: { seed: s.fuse.seed, options: { ...s.fuse.options } },
+    ...(s.trueMap ? { trueMap: true } : {}),
+    ...(s.trueMapMode !== 'off' ? { trueMapMode: s.trueMapMode } : {}),
+    ...(s.trueMapWholeMap ? { trueMapWholeMap: true } : {}),
+    ...(s.noDamage ? { noDamage: true } : {}),
     qol: s.qolEnabled ? cloneQolSettings(s.qol) : null,
     order: s.order,
     patches: patchesOf(s),
@@ -289,6 +309,10 @@ function applyLinkTo(s: AppState, link: ParsedShareLink, source: 'page' | 'impor
     next = {
       ...s,
       fuse: { seed: ls.fuse.seed, options: normalizeFuseOptions(ls.fuse.options) },
+      trueMap: ls.trueMap === true,
+      trueMapMode: ls.trueMapMode ?? (ls.trueMap === true ? 'reciprocal' : 'off'),
+      trueMapWholeMap: ls.trueMapWholeMap === true,
+      noDamage: ls.noDamage === true,
       qolEnabled: ls.qol !== null,
       qol: ls.qol ? cloneQolSettings(ls.qol) : s.qol,
       order: ls.order,
@@ -297,13 +321,17 @@ function applyLinkTo(s: AppState, link: ParsedShareLink, source: 'page' | 'impor
     };
   } else if (link.kind === 'fuse') {
     // A plain Fuse link: the ROM must match what Fuse alone makes, so the QoL patch and the palette mod go off.
-    next = { ...s, fuse: { seed: ls.fuse.seed, options: normalizeFuseOptions(ls.fuse.options) }, qolEnabled: false, diamond: null, palette: 'vanilla' };
+    next = { ...s, fuse: { seed: ls.fuse.seed, options: normalizeFuseOptions(ls.fuse.options) }, trueMap: false, trueMapMode: 'off', trueMapWholeMap: false, noDamage: false, qolEnabled: false, diamond: null, palette: 'vanilla' };
   } else if (link.kind === 'qol') {
     // The QoL page keeps Mute BGM in localStorage, not in its link, so ours stays as it is. On page load the rest
     // starts where such a link always started, CopperSoul 2026 without our layers, not at the DiamondSoul default.
     const base = source === 'page' ? applyCombinedPreset(QOL_LINK_BASE_PRESET_ID) : null;
     next = {
       ...s,
+      trueMap: false,
+      trueMapMode: 'off',
+      trueMapWholeMap: false,
+      noDamage: false,
       ...(base ? { fuse: base.fuse, order: base.order, diamond: null, palette: 'vanilla' as PaletteId } : {}),
       qolEnabled: true,
       qol: { ...cloneQolSettings(link.qol.settings), muteBGM: s.qol.muteBGM },
@@ -339,6 +367,10 @@ export function appReducer(s: AppState, a: Action): AppState {
       return {
         ...s,
         fuse: p.fuse,
+        trueMap: p.trueMapMode === 'reciprocal',
+        trueMapMode: p.trueMapMode ?? 'off',
+        trueMapWholeMap: false,
+        noDamage: p.noDamage === true,
         qolEnabled: p.qol !== null,
         // A preset without QoL also resets the (hidden) QoL choices; Mute BGM survives like in both originals.
         qol: p.qol ?? { ...defaultQolSettings(), muteBGM: s.qol.muteBGM },
@@ -359,6 +391,16 @@ export function appReducer(s: AppState, a: Action): AppState {
       if (!def) return s;
       return { ...s, fuse: { ...s.fuse, options: { ...s.fuse.options, [a.key]: parseFuseOptionValue(def, a.value) } } };
     }
+    case 'setTrueMap':
+      return { ...s, trueMap: a.enabled, trueMapMode: a.enabled ? 'reciprocal' : 'off' };
+    case 'setTrueMapMode':
+      return {
+        ...s,
+        trueMapMode: a.mode,
+        trueMap: a.mode === 'reciprocal',
+      };
+    case 'setTrueMapWholeMap':
+      return { ...s, trueMapWholeMap: a.enabled };
     case 'setQolEnabled':
       return { ...s, qolEnabled: a.enabled };
     case 'setQolFlag':
@@ -446,6 +488,10 @@ export function appReducer(s: AppState, a: Action): AppState {
       return {
         ...s,
         fuse: { seed: c.fuse.seed, options: normalizeFuseOptions(c.fuse.options) },
+        trueMap: c.trueMap === true,
+        trueMapMode: c.trueMapMode ?? (c.trueMap === true ? 'reciprocal' : 'off'),
+        trueMapWholeMap: c.trueMapWholeMap === true,
+        noDamage: c.noDamage === true,
         qolEnabled: c.qol !== null,
         qol: c.qol ? cloneQolSettings(c.qol) : s.qol,
         order: c.order,
