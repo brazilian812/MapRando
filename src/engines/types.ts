@@ -66,6 +66,43 @@ export interface FuseEngine {
   /** Fuse's SimpleChecksum over the 8 MiB buffer (int32). Clean USA ROM = -1899898863 (0x8EC1D811). */
   checksum(rom: Bytes): number;
   generate(req: FuseGenerateRequest): Promise<FuseGenerateResult>;
+  /** Logic graph and item-location metadata exposed by the bundled Fuse engine, when available. */
+  logicModel?(): FuseLogicModel | undefined;
+}
+
+export interface FuseLogicNode {
+  id: number;
+  area: string;
+  name: string;
+}
+
+export interface FuseLogicEdge {
+  from: number;
+  to: number;
+  skills: string[];
+  triggers: string[];
+  flags: string[];
+}
+
+export interface FuseLogicLocation {
+  id: number;
+  entityAddress: number;
+  area: string;
+  graphNode: number;
+  label: string;
+}
+
+export interface FuseLogicTrigger {
+  node: number;
+  name: string;
+}
+
+export interface FuseLogicModel {
+  areas: Array<{ id: number; name: string }>;
+  nodes: FuseLogicNode[];
+  edges: FuseLogicEdge[];
+  locations: FuseLogicLocation[];
+  triggers: FuseLogicTrigger[];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -286,6 +323,14 @@ export interface CombinedSettings {
   diamond: DiamondSettings | null;
   /** Cosmetic palette mod; undefined = 'vanilla'. Applied after Fuse (and before the QoL patch when Fuse goes first). */
   palette?: PaletteId;
+  /** Consistent two-way room/door transition randomizer, applied before Fuse item placement. */
+  trueMap?: boolean;
+  /** Separate map mode: reciprocal room transitions, optionally restricted to pairs within the same area. */
+  trueMapMode?: 'off' | 'reciprocal' | 'area-cluster';
+  /** Spoiler preview: show all known rooms instead of only rooms reachable from the start. */
+  trueMapWholeMap?: boolean;
+  /** Bypass normal DamagePlayer hit handling; scripted damage paths may still apply. */
+  noDamage?: boolean;
 }
 
 export interface CombinedResult {
@@ -294,4 +339,24 @@ export interface CombinedResult {
   /** Plain-text spoiler log (Fuse console lines plus a header describing the settings). */
   spoiler: string;
   warnings: string[];
+  /** Optional True Map Rando room/door graph for a spoiler preview. */
+  mapPreview?: TrueMapPreview;
+}
+
+export interface TrueMapRoom {
+  readonly address: number;
+  readonly x: number;
+  readonly y: number;
+}
+
+export interface TrueMapEdge {
+  readonly from: number;
+  readonly to: number;
+  readonly orientation: 'horizontal' | 'vertical';
+}
+
+export interface TrueMapPreview {
+  readonly rooms: readonly TrueMapRoom[];
+  readonly edges: readonly TrueMapEdge[];
+  readonly reachable: readonly number[];
 }

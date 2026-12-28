@@ -95,6 +95,22 @@ describe('core engine (synthetic data)', () => {
     expect(engine.bundleSha256).toBe(FUSE_BUNDLE_SHA256);
   });
 
+  it('exposes Fuse logic nodes, gated paths, and pickup entities from the bundle', () => {
+    const model = engine.logicModel();
+    expect(model.nodes).toHaveLength(295);
+    expect(model.edges).toHaveLength(499);
+    expect(model.locations).toHaveLength(118);
+    expect(model.nodes.some((node) => node.area === 'InnerCorridor' && node.name === 'Start')).toBe(true);
+    expect(model.edges.some((edge) => edge.skills.length > 0)).toBe(true);
+    expect(model.triggers.some((trigger) => trigger.name === 'grahm_precond')).toBe(true);
+    expect(model.locations[0]).toMatchObject({
+      id: 0,
+      entityAddress: 0x085109d8,
+      area: 'InnerCorridor',
+      label: 'Above Start Lucky Charm',
+    });
+  });
+
   it('checksum = Fuse ue(Ce(), rom) over the 8 MiB-normalised buffer = our TypeScript copy = the oracle', () => {
     const synth = fh.syntheticRom('xorshift');
     for (const rom of [synth, synth.subarray(0, 4096), new Uint8Array(0x900000).fill(0x5a), new Uint8Array(0)]) {
@@ -205,11 +221,12 @@ describe('worker protocol and client (fake Worker)', () => {
 
   it('generate(): result passthrough, caller buffers untouched, one worker per call, terminated afterwards', async () => {
     const workers: FakeWorker[] = [];
+    const logicModel = { areas: [], nodes: [], edges: [], locations: [], triggers: [] };
     const client = createFuseWorkerEngine({
       createWorker: () => {
         const w = new FakeWorker((m) =>
           m.type === 'generate'
-            ? { type: 'result', id: m.id, version: FUSE_VERSION, bundleSha256: FUSE_BUNDLE_SHA256, result: { rom: new Uint8Array([7]), filename: 'aosrand_5.gba', spoiler: ['Seed: 5'], warnings: [] } }
+            ? { type: 'result', id: m.id, version: FUSE_VERSION, bundleSha256: FUSE_BUNDLE_SHA256, result: { rom: new Uint8Array([7]), filename: 'aosrand_5.gba', spoiler: ['Seed: 5'], warnings: [] }, logicModel }
             : { type: 'probe', id: m.id, version: FUSE_VERSION, bundleSha256: FUSE_BUNDLE_SHA256 },
         );
         workers.push(w);
@@ -219,6 +236,7 @@ describe('worker protocol and client (fake Worker)', () => {
     expect(client.version).toBe(FUSE_VERSION);
     expect(client.bundleSha256).toBe(FUSE_BUNDLE_SHA256);
     const r1 = await client.generate(req);
+    expect(client.logicModel?.()).toEqual(logicModel);
     const r2 = await client.generate(req);
     expect(r1.filename).toBe('aosrand_5.gba');
     expect(r2.spoiler).toEqual(['Seed: 5']);

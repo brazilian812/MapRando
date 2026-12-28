@@ -17,11 +17,11 @@ export { QOL_QUERY_KEYS };
 /**
  * Our own keys: QoL on/off, Mute BGM, patch order, DiamondSoul layer, palette mod, external-patch hint, link version,
  * DiamondSoul mods (`dso`) and DiamondSoul test-build options (`dsdbg`: dev builds read all of it, production builds
- * only the boss gym, offered for practice).
+ * only the boss gym, offered for practice), and the combined tool's normal-hit damage protection (`nd`).
  * `pal` is not Fuse's `palette` (its room-palette shuffle): `pal=soc` = JonataGuitar's Symphony of the Colors v1.0,
  * `pal=soa` = Symphony of the Colors (Masked Dedede’s version), based on v1.0.
  */
-export const DS_QUERY_KEYS = ['q', 'mute', 'order', 'ds', 'pal', 'xp', 'dv', 'dso', 'dsdbg'] as const;
+export const DS_QUERY_KEYS = ['q', 'mute', 'order', 'ds', 'pal', 'xp', 'dv', 'dso', 'dsdbg', 'tm', 'tmw', 'nd'] as const;
 
 /**
  * `order` is always written, whatever the default (since 2026-10-20 the QoL patch first, DEFAULT_PATCH_ORDER), so a
@@ -54,6 +54,10 @@ export function encodeShareQuery(s: CombinedSettings): string {
   if (dsLink.dsdbg) parts.push(`dsdbg=${dsLink.dsdbg}`);
   const mod = s.palette && s.palette !== 'vanilla' ? paletteMod(s.palette) : undefined;
   if (mod) parts.push(`pal=${mod.shareCode}`);
+  if (s.trueMapMode === 'reciprocal' || s.trueMap) parts.push('tm=1');
+  if (s.trueMapMode === 'area-cluster') parts.push('tm=2');
+  if (s.trueMapWholeMap) parts.push('tmw=1');
+  if (s.noDamage) parts.push('nd=1');
   const p = s.patches ?? { mode: 'none' };
   if ((p.mode === 'ips' && p.before.length + p.after.length > 0) || (p.mode === 'relink' && p.objects.length > 0)) parts.push(`xp=${p.mode}`);
   parts.push(`dv=${DS_LINK_VERSION}`);
@@ -147,6 +151,20 @@ export function parseShareUrl(input: string, opts: ParseShareOptions = {}): Pars
     else warnings.push(`Unknown pal=${palRaw}; the vanilla palette is used.`);
   }
 
+  const tmRaw = own.get('tm');
+  const trueMapMode: 'off' | 'reciprocal' | 'area-cluster' =
+    tmRaw === '2' ? 'area-cluster' : tmRaw === '1' ? 'reciprocal' : 'off';
+  const trueMap = trueMapMode === 'reciprocal';
+  if (tmRaw !== null && tmRaw !== '1' && tmRaw !== '2' && tmRaw !== '0') {
+    warnings.push(`Unknown tm=${tmRaw}; true map rando is off.`);
+  }
+  const trueMapWholeMap = own.get('tmw') === '1';
+  const noDamageRaw = own.get('nd');
+  const noDamage = noDamageRaw === '1';
+  if (noDamageRaw !== null && noDamageRaw !== '0' && noDamageRaw !== '1') {
+    warnings.push(`Unknown nd=${noDamageRaw}; normal-hit damage protection is off.`);
+  }
+
   const xp = own.get('xp');
   const externalPatches = xp === 'ips' || xp === 'relink' ? xp : null;
   if (externalPatches) warnings.push(`This link was made with external ${externalPatches === 'ips' ? 'IPS patches' : 'relink objects'}, which a link cannot carry; add the same files to get the same ROM.`);
@@ -171,6 +189,10 @@ export function parseShareUrl(input: string, opts: ParseShareOptions = {}): Pars
     patches: { mode: 'none' },
     diamond: ds.settings,
     ...(palette ? { palette } : {}),
+    ...(trueMap ? { trueMap: true } : {}),
+    ...(trueMapMode !== 'off' ? { trueMapMode } : {}),
+    ...(trueMapWholeMap ? { trueMapWholeMap: true } : {}),
+    ...(noDamage ? { noDamage: true } : {}),
   };
   return { kind, settings, fuse, qol, qolEnabled, linkVersion, externalPatches, warnings };
 }

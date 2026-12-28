@@ -7,6 +7,7 @@
 // read-back), so names from older notes must never be reused without checking them here.
 
 import { FuseEngineError } from './errors';
+import type { FuseLogicEdge, FuseLogicLocation, FuseLogicModel, FuseLogicNode, FuseLogicTrigger } from '../types';
 import type { FuseInstance, FuseScopeEval } from './bundle';
 
 /** Scala Array[Byte] (`En`): the Int8Array is in field `b`. */
@@ -20,6 +21,9 @@ interface ScalaIterator<T> {
 }
 interface ScalaIterable<T> {
   o(): ScalaIterator<T>; // iterator
+}
+interface ScalaArray<T> {
+  b: ArrayLike<T>;
 }
 interface ScalaTuple2<A, B> {
   y(): A; // _1
@@ -120,6 +124,8 @@ export interface FuseScope {
   options(): FuseOptionDef[];
   /** The 30 presets (jt().sz) in dropdown order. */
   presets(): Array<{ name: string; settings: RandoOptions }>;
+  /** Logic graph, item-location entities, and their graph nodes, read from this Fuse instance. */
+  logicModel(): FuseLogicModel;
   /**
    * RandoOptions built like the "Randomize" click handler (pretty/fuse.js 6959-6961): a new YS with
    * the seed and default fields, then opt.Dc folded over the 41 options in order.
@@ -200,6 +206,91 @@ export function bindFuseScope(instance: FuseInstance): FuseScope {
     options: () => scalaIterate(R('Ee().Do') as ScalaIterable<FuseOptionDef>),
     presets: () =>
       scalaIterate(R('jt().sz') as ScalaIterable<ScalaTuple2<string, RandoOptions>>).map((kv) => ({ name: kv.y(), settings: kv.D() })),
+    logicModel() {
+      const graph = R('Qn().fD') as {
+        Cn: ScalaIterable<ScalaObject & { Gz: { Uj: string }; Hz: string }>;
+        Jq: ScalaIterable<ScalaTuple2<number, ScalaIterable<ScalaObject & {
+          Bn: number;
+          Os: ScalaArray<string>;
+          Ps: ScalaArray<string>;
+          Ns: ScalaArray<string>;
+        }>>>;
+      };
+      const nodes: FuseLogicNode[] = scalaIterate(graph.Cn).map((node, id) => ({
+        id,
+        area: node.Gz.Uj,
+        name: node.Hz,
+      }));
+      const nodeIds = new Map(nodes.map((node) => [`${node.area}:${node.name}`, node.id]));
+      const edges: FuseLogicEdge[] = [];
+      for (const entry of scalaIterate(graph.Jq)) {
+        for (const edge of scalaIterate(entry.D())) {
+          edges.push({
+            from: entry.y(),
+            to: edge.Bn,
+            skills: Array.from(edge.Os.b),
+            triggers: Array.from(edge.Ps.b),
+            flags: Array.from(edge.Ns.b),
+          });
+        }
+      }
+
+      const locationNodes = new Map<number, number>();
+      const map = R('Po()') as {
+        MG: ScalaIterable<ScalaTuple2<
+          ScalaObject & { Gz: { Uj: string }; Hz: string },
+          ScalaIterable<ScalaObject & { Sd: number }>
+        >>;
+        NG: ScalaIterable<ScalaTuple2<ScalaObject & { Gz: { Uj: string }; Hz: string }, string>>;
+        LG: ScalaIterable<ScalaTuple2<ScalaObject & { Gz: { Uj: string }; Hz: string }, string>>;
+      };
+      for (const entry of scalaIterate(map.MG)) {
+        const node = entry.y();
+        const graphNode = nodeIds.get(`${node.Gz.Uj}:${node.Hz}`);
+        if (graphNode === undefined) continue;
+        for (const location of scalaIterate(entry.D())) locationNodes.set(location.Sd, graphNode);
+      }
+
+      const locations = scalaIterate(
+        (R('Xm()') as { pi: ScalaIterable<ScalaTuple2<number, ScalaObject & {
+          Sd: number;
+          Fz: number;
+          ql: { Uj: string };
+          Ez: string;
+        }>> }).pi,
+      )
+        .map((entry) => entry.D())
+        .sort((a, b) => a.Sd - b.Sd)
+        .flatMap((location): FuseLogicLocation[] => {
+          const graphNode = locationNodes.get(location.Sd);
+          if (graphNode === undefined) {
+            throw new FuseEngineError('BUNDLE_INIT', `Fuse logic location item_${location.Sd.toString(16).padStart(2, '0')} has no graph node`);
+          }
+          return [{
+            id: location.Sd,
+            entityAddress: location.Fz >>> 0,
+            area: location.ql.Uj,
+            graphNode,
+            label: location.Ez,
+          }];
+        });
+
+      const triggers: FuseLogicTrigger[] = [];
+      for (const entry of scalaIterate(map.NG)) {
+        const node = entry.y();
+        const id = nodeIds.get(`${node.Gz.Uj}:${node.Hz}`);
+        if (id !== undefined) triggers.push({ node: id, name: entry.D() });
+      }
+
+      const areas = scalaIterate(
+        (R('Nm()') as { pi: ScalaIterable<ScalaTuple2<number, ScalaObject & { Sd: number; Uj: string }>> }).pi,
+      )
+        .map((entry) => entry.D())
+        .sort((a, b) => a.Sd - b.Sd)
+        .map((area) => ({ id: area.Sd, name: area.Uj }));
+
+      return { areas, nodes, edges, locations, triggers };
+    },
     buildSettings(seed, indices) {
       const options = this.options();
       if (indices.length !== options.length) throw new Error(`expected ${options.length} option indices, got ${indices.length}`);

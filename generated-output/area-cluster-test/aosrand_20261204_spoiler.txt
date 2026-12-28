@@ -1,0 +1,253 @@
+DiamondSoul combined randomizer (link version dv=11)
+Fuse randomizer: version 20260913, bundle sha256 91937f9711b60d2c1a1d1ff901e20f6f4c89c5b16391c5b7a2283ffd7fbb51bf
+CopperSoul QoL: not applied
+Patch order: Fuse randomizer only
+Palette: no palette mod
+DiamondSoul layer: off
+Preset: True Map Beginner
+Seed: 20261204
+Fuse settings: panther=FirstAlways, weight=0, startshop=Unlocked30k, shopSouls=2PerGroup, startweap=RandTop, levelexp=Casual, mapassist=true
+Map rando: Area clusters (whole areas stay together; cross-area connections use Fuse AreaRandom)
+Normal-hit protection: enabled (DamagePlayer hit handling is bypassed; scripted damage may remain)
+QoL settings: off
+External patches: none
+Share link: ?seed=20261204&v=20260913&logic=AreaTechTiers2&panther=FirstAlways&backdash=false&area=Vanilla&boss=Vanilla&enemy=Vanilla&enemystat=Vanilla&enemypartial=Normal&weaponstat=Vanilla&consumstat=Vanilla&weight=0&grahm=BookSouls&startshop=Unlocked30k&shopprice=Vanilla&shopSouls=2PerGroup&soulPrice=15k&startweap=RandTop&startarm=Vanilla&startacc=None&levelexp=Casual&telestart=false&mapassist=true&majctr=false&chaos=Vanilla&eyes=Vanilla&palette=Vanilla&music=Vanilla&q=0&order=qf&tm=2&nd=1&dv=11
+Fuse share link: ?seed=20261204&v=20260913&logic=AreaTechTiers2&panther=FirstAlways&backdash=false&area=Vanilla&boss=Vanilla&enemy=Vanilla&enemystat=Vanilla&enemypartial=Normal&weaponstat=Vanilla&consumstat=Vanilla&weight=0&grahm=BookSouls&startshop=Unlocked30k&shopprice=Vanilla&shopSouls=2PerGroup&soulPrice=15k&startweap=RandTop&startarm=Vanilla&startacc=None&levelexp=Casual&telestart=false&mapassist=true&majctr=false&chaos=Vanilla&eyes=Vanilla&palette=Vanilla&music=Vanilla
+Input ROM: CRC32 35536183, Fuse checksum 0x8EC1D811, 8388608 bytes (clean USA ROM)
+Output file: aosrand_20261204.gba
+Warnings:
+  - Map mode: Fuse AreaRandom shuffles cross-area connections while keeping each area intact.
+Credits:
+  - fusecv: the randomizer (Aria of Sorrow Randomizer 2 beta, https://aosrando.surge.sh/beta/)
+  - dacoyaqi: the CopperSoul QoL patch (https://coppersoulqol.surge.sh/)
+  - abyssonym: the original Aria of Sorrow randomizer that Fuse's builds on
+
+---- Fuse randomizer log ----
+Seed: 20261204
+inner_corridor_door_1 <=> reservoir_door_4
+reservoir_door_2 <=> inner_quarters_door_3
+inner_corridor_door_3 <=> clock_tower_door_1
+clock_tower_door_2 <=> cemetary_door_1
+inner_corridor_door_5 <=> forbidden_door_2
+reservoir_door_1 <=> top_floor_door_1
+forbidden_door_1 <=> study_door_1
+top_floor_door_3 <=> chapel_door_1
+reservoir_door_5 <=> dance_hall_door_1
+clock_tower_door_3 <=> arena_door_1
+dance_hall_door_2 <=> floating_garden_door_1
+inner_corridor_door_7 <=> floating_garden_door_2
+inner_quarters_door_2 <=> inner_corridor_door_8
+study_door_2 <=> top_floor_door_2
+chapel_door_2 <=> inner_corridor_door_6
+inner_quarters_door_1 <=> inner_corridor_door_4
+reservoir_door_3 <=> inner_corridor_door_2
+With rush: 118
+Without rush: 118
+Placed Panther at InnerCorridor - Short Sword
+Placed Slide at Reservoir - Buttom Breakable Wall Pudding
+Placed TimeStop at InnerCorridor - Cow Room Copper Plate
+Out of available areas, re-using one
+Placed Undine at InnerCorridor - Far Right Money
+Out of available areas, re-using one
+Placed Float at InnerCorridor - Float Gap Potion
+Out of available areas, re-using one
+Placed Kicker at InnerCorridor - Float Gap Potion 2
+Out of available areas, re-using one
+Placed DoubleJump at InnerCorridor - Far Right Potion
+Placed Backdash at InnerCorridor - Lance
+Placed Backdash at DanceHall - Bottom Skeleton Blaze
+Placed Book1 at Study - Backdash Whip Sword
+Placed HighJump at InnerQuarters - Tower Right Undine
+Placed GiantBat at EasternReservoir - Eastern Boat Milicans Sword
+Placed Book2 at Reservoir - Waterfall Ronginus Spear
+Placed Skula at Chapel - Top High Potion
+Placed Skula at InnerCorridor - Bat Lock Yasutsuna
+Placed Book3 at EasternReservoir - Top Right Rune Ring
+Placed Book3 at Arena - Lubicant Olroxs Suit
+Grahm souls placed
+placed item: 331 at item_19
+placed item: 311 at item_1f
+placed item: 30e at item_5a
+placed item: 320 at item_4e
+placed item: 336 at item_67
+placed item: 30b at item_29
+placed item: 429 at item_36
+placed item: 424 at item_3b
+placed item: 425 at item_40
+placed item: 406 at item_01
+placed item: 40e at item_59
+placed item: 31d at item_1c
+placed item: 310 at item_31
+placed item: 420 at item_3c
+placed item: 421 at item_3d
+placed item: 40a at item_3f
+placed item: 219 at item_05
+placed item: 404 at item_6a
+placed item: 418 at item_74
+placed item: 412 at item_48
+placed item: 40b at item_24
+placed item: 42a at item_58
+placed item: 32e at item_2f
+placed item: 308 at item_33
+placed item: 30a at item_5c
+placed item: 307 at item_66
+placed item: 207 at item_22
+placed item: 20c at item_73
+placed item: 214 at item_70
+placed item: 20b at item_21
+placed item: 20a at item_38
+placed item: 314 at item_5f
+placed item: 333 at item_68
+placed item: 31e at item_69
+placed item: 323 at item_26
+placed item: 315 at item_63
+placed item: 20d at item_51
+placed item: 212 at item_56
+placed item: 201 at item_0b
+placed item: 206 at item_71
+placed item: 213 at item_3e
+placed item: 210 at item_5d
+placed item: 21d at item_72
+placed item: 206 at item_02
+placed item: 204 at item_2c
+placed item: 334 at item_54
+placed item: 31c at item_6c
+placed item: 401 at item_1e
+placed item: 411 at item_34
+placed item: 402 at item_1d
+placed item: 400 at item_15
+placed item: 403 at item_4d
+placed item: 409 at item_16
+placed item: 32b at item_62
+placed item: 21e at item_2e
+placed item: 419 at item_32
+placed item: 427 at item_3a
+placed item: 313 at item_20
+placed item: 312 at item_04
+placed item: 41f at item_47
+placed item: 42b at item_2b
+placed item: 41d at item_25
+placed item: 41c at item_0e
+placed item: 304 at item_65
+placed item: 303 at item_45
+placed item: 332 at item_50
+placed item: 301 at item_0f
+placed item: 20f at item_2d
+placed item: 211 at item_5b
+placed item: 205 at item_0a
+placed item: 208 at item_60
+placed item: 218 at item_11
+placed item: 215 at item_00
+placed item: 200 at item_23
+placed item: 203 at item_64
+placed item: 217 at item_6d
+placed item: 209 at item_42
+placed item: 216 at item_6f
+placed item: 106 at item_46
+placed item: 105 at item_43
+placed item: 104 at item_41
+placed item: 103 at item_2a
+placed item: 102 at item_44
+placed item: 21f at item_6e
+placed item: 101 at item_17
+placed item: 100 at item_1a
+Monster soul rarity: 30 -> 11 1/38 -> 1/18
+Monster soul rarity: 25 -> 11 1/33 -> 1/18
+Monster soul rarity not adjusted. old: 1 new: 9
+Set starting soul: Ghost
+Enemy index: 22 set to item 338
+Enemy index: 67 set to item 339
+Enemy index: 54 set to item 321
+Enemy index: 92 set to item 325
+Enemy index: 75 set to item 414
+Enemy index: 34 set to item 320
+Enemy index: 32 set to item 336
+Enemy index: 99 set to item 30e
+Enemy index: 95 set to item 30f
+Enemy index: 85 set to item 425
+Enemy index: 69 set to item 425
+Enemy index: 21 set to item 425
+Enemy index: 67 set to item 21e
+Enemy index: 36 set to item 424
+Enemy index: 60 set to item 429
+Enemy index: 72 set to item 406
+Enemy index: 97 set to item 40e
+Enemy index: 25 set to item 407
+Enemy index: 26 set to item 310
+Enemy index: 98 set to item 330
+Enemy index: 64 set to item 421
+Enemy index: 80 set to item 420
+Enemy index: 32 set to item 420
+Enemy index: 47 set to item 40a
+Enemy index: 91 set to item 405
+Enemy index: 36 set to item 410
+Enemy index: 63 set to item 412
+Enemy index: 74 set to item 40b
+Enemy index: 83 set to item 32f
+Enemy index: 104 set to item 308
+Enemy index: 82 set to item 309
+Enemy index: 82 set to item 32e
+Enemy index: 29 set to item 307
+Enemy index: 70 set to item 207
+Enemy index: 70 set to item 207
+Enemy index: 73 set to item 207
+Enemy index: 100 set to item 202
+Enemy index: 30 set to item 214
+Enemy index: 91 set to item 20a
+Enemy index: 95 set to item 20a
+Enemy index: 88 set to item 20b
+Enemy index: 83 set to item 20c
+Enemy index: 77 set to item 315
+Enemy index: 18 set to item 31e
+Enemy index: 103 set to item 32d
+Enemy index: 51 set to item 32c
+Enemy index: 52 set to item 329
+Enemy index: 60 set to item 206
+Enemy index: 50 set to item 206
+Enemy index: 73 set to item 206
+Enemy index: 24 set to item 21d
+Enemy index: 25 set to item 21d
+Enemy index: 48 set to item 213
+Enemy index: 105 set to item 204
+Enemy index: 53 set to item 20d
+Enemy index: 13 set to item 210
+Enemy index: 41 set to item 212
+Enemy index: 48 set to item 201
+Enemy index: 102 set to item 334
+Enemy index: 103 set to item 31c
+Enemy index: 50 set to item 411
+Enemy index: 102 set to item 402
+Enemy index: 46 set to item 401
+Enemy index: 22 set to item 400
+Enemy index: 88 set to item 409
+Enemy index: 80 set to item 403
+Enemy index: 40 set to item 427
+Enemy index: 49 set to item 305
+Enemy index: 12 set to item 312
+Enemy index: 71 set to item 306
+Enemy index: 28 set to item 41e
+Enemy index: 43 set to item 41f
+Enemy index: 17 set to item 426
+Enemy index: 42 set to item 419
+Enemy index: 42 set to item 419
+Enemy index: 7 set to item 219
+Enemy index: 58 set to item 300
+Enemy index: 16 set to item 300
+Enemy index: 18 set to item 41d
+Enemy index: 17 set to item 32b
+Enemy index: 66 set to item 303
+Enemy index: 37 set to item 302
+Enemy index: 43 set to item 217
+Enemy index: 8 set to item 203
+Enemy index: 41 set to item 216
+Enemy index: 62 set to item 205
+Enemy index: 84 set to item 209
+Enemy index: 20 set to item 208
+Enemy index: 51 set to item 211
+Enemy index: 23 set to item 205
+Enemy index: 12 set to item 20f
+Enemy index: 1 set to item 20e
+Enemy index: 21 set to item 215
+Enemy index: 27 set to item 21f
+Enemy index: 4 set to item 218
+Enemy index: 1 set to item 200

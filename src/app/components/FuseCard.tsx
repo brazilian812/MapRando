@@ -4,7 +4,7 @@
 import { useRef, useState, type Dispatch, type FocusEvent, type KeyboardEvent } from 'react';
 import { FUSE_OPTIONS, FUSE_VERSION, FUSE_VIEWS, fuseOptionsInView, type FuseOptionDef, type FuseViewName } from '../../core';
 import { fuseLabel } from '../labels';
-import type { Action, AppState } from '../state';
+import type { Action, AppState, TrueMapMode } from '../state';
 import { HelpTip } from './Help';
 import { PatchesPanel } from './PatchesPanel';
 
@@ -70,6 +70,44 @@ export function FuseCard({ state, dispatch }: { state: AppState; dispatch: Dispa
         {nonDefault === 0 ? 'Every option is at Fuse’s default.' : `${nonDefault} option${nonDefault === 1 ? ' differs' : 's differ'} from Fuse’s defaults.`}{' '}
         Changed options are marked with a gold bar.
       </p>
+      <div className="opt-row" data-fuse="true-map">
+        <div className="opt-label">
+          <label htmlFor="fo-true-map-mode">Map rando mode</label>
+          <HelpTip id="fo-true-map-help" label="Map rando mode">
+            Vanilla keeps the castle map unchanged. Reciprocal True Map randomizes individual doors while every return is consistent.
+            Area-specific room shuffle rearranges reciprocal horizontal connections within each area; cross-area and vertical transitions stay fixed.
+          </HelpTip>
+        </div>
+        <select
+          id="fo-true-map-mode"
+          value={state.trueMapMode}
+          disabled={locked}
+          onChange={(e) => dispatch({ type: 'setTrueMapMode', mode: e.target.value as TrueMapMode })}
+        >
+          <option value="off">Vanilla</option>
+          <option value="reciprocal">True Map — reciprocal doors</option>
+          <option value="area-cluster">True Map — rooms within each area</option>
+        </select>
+      </div>
+      {state.trueMapMode === 'reciprocal' && (
+        <div className="opt-row" data-fuse="true-map-whole">
+          <div className="opt-label">
+            <label className="check" htmlFor="fo-true-map-whole">
+              <input
+                id="fo-true-map-whole"
+                type="checkbox"
+                checked={state.trueMapWholeMap}
+                disabled={locked}
+                onChange={(e) => dispatch({ type: 'setTrueMapWholeMap', enabled: e.target.checked })}
+              />
+              <span>Show whole map in spoiler preview</span>
+            </label>
+            <HelpTip id="fo-true-map-whole-help" label="Whole map spoiler preview">
+              Off shows rooms reachable from the starting area. On includes every room found from both castle roots.
+            </HelpTip>
+          </div>
+        </div>
+      )}
       <div className="tabs" role="tablist" aria-label="Randomizer option views">
         {FUSE_VIEWS.map((v, i) => (
           <button
@@ -107,7 +145,7 @@ export function FuseCard({ state, dispatch }: { state: AppState; dispatch: Dispa
             <PatchesPanel state={state} dispatch={dispatch} />
           ) : (
             <div className="opt-grid">
-              {rowsFor(v.name).map((def) => (
+              {rowsFor(v.name).filter((def) => def.key !== 'area' || state.trueMapMode === 'off').map((def) => (
                 <FuseOptionRow
                   key={def.key}
                   def={def}

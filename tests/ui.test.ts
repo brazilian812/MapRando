@@ -275,6 +275,19 @@ describe('UI state', () => {
     expect(matchCombinedPreset(toCombined(s))?.id).toBe('IronSoul');
   });
 
+  it('True Map Beginner applies area-cluster mode and disables it when another preset is selected', () => {
+    let s = run(initialState(), { type: 'applyPreset', id: 'TrueMapBeginner' });
+    expect(s.trueMapMode).toBe('area-cluster');
+    expect(s.trueMap).toBe(false);
+    expect(s.fuse.options.startweap).toBe('RandTop');
+    expect(s.noDamage).toBe(true);
+    expect(matchCombinedPreset(toCombined(s), s.presetId)?.id).toBe('TrueMapBeginner');
+    s = run(s, { type: 'applyPreset', id: 'fuse:Beginner' });
+    expect(s.trueMapMode).toBe('off');
+    expect(s.trueMap).toBe(false);
+    expect(s.noDamage).toBe(false);
+  });
+
   it('seed and option edits follow Fuse\'s rules', () => {
     const s = initialState();
     expect(run(s, { type: 'setSeed', seed: 2147483648 }).fuse.seed).toBe(0);

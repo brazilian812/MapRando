@@ -1,7 +1,7 @@
 // Messages between worker-client.ts (main thread) and fuse.worker.ts. One worker serves exactly one
 // request and is then terminated, so no Scala.js state survives between generations.
 
-import type { FuseGenerateRequest, FuseGenerateResult, FuseUserPatches } from '../types';
+import type { FuseGenerateRequest, FuseGenerateResult, FuseLogicModel, FuseUserPatches } from '../types';
 import type { SerializedFuseError } from './errors';
 
 export type FuseWorkerRequest =
@@ -15,7 +15,7 @@ export interface FuseWorkerIdentity {
 
 export type FuseWorkerResponse =
   | ({ type: 'probe'; id: number } & FuseWorkerIdentity)
-  | ({ type: 'result'; id: number; result: FuseGenerateResult } & FuseWorkerIdentity)
+  | ({ type: 'result'; id: number; result: FuseGenerateResult; logicModel?: FuseLogicModel } & FuseWorkerIdentity)
   | { type: 'error'; id: number; error: SerializedFuseError };
 
 /** ArrayBuffers of every byte payload in a request (for the postMessage transfer list). */
